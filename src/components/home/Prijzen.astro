@@ -4,7 +4,7 @@ import Icoon from '../Icoon.astro';
 import { prijzen, euro } from '../../data/site';
 ---
 
-<section id="prijzen" aria-labelledby="prijzen-titel" class="bg-tint py-20 sm:py-28">
+<section id="prijzen" aria-labelledby="prijzen-titel" class="py-20 sm:py-28">
   <div class="container-site">
     <SectieKop id="prijzen-titel" label="Prijzen" titel="Vaste prijzen, geen addertjes">
       Je betaalt eenmalig voor de website. Daarnaast kies je een van de drie onderhoudspakketten. Wijzigingen mail of
@@ -15,7 +15,10 @@ import { prijzen, euro } from '../../data/site';
       class="in-beeld mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-[1.25rem] bg-navy px-6 py-6 sm:px-8"
     >
       <div class="max-w-xl">
-        <h3 class="text-kop-3 font-semibold text-white">{prijzen.eenmalig.titel}</h3>
+        <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1 text-kop-3 font-semibold text-white">
+          {prijzen.eenmalig.titel}
+          <span class="rounded-full bg-geel px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-navy">Vaste prijs</span>
+        </h3>
         <p class="mt-1 text-[0.9375rem] leading-relaxed text-mist">{prijzen.eenmalig.omschrijving}</p>
       </div>
       <p class="font-display text-[1.875rem] font-semibold tracking-tight text-white">

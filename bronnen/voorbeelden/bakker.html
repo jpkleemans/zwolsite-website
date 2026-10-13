@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakkerij Kruimel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'DM Sans',sans-serif;background:#f6efe4;color:#3b2a1e;-webkit-font-smoothing:antialiased}
+.balk{background:#3b2a1e;color:#f6efe4;font-size:13px;text-align:center;padding:8px 16px}
+.balk b{color:#f2c27b;font-weight:600}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:24px}
+.logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#c8642d;color:#fff;font-size:20px}
+nav ul{display:flex;gap:30px;list-style:none;padding:0;font-size:15px;font-weight:500}
+.knop{display:inline-flex;align-items:center;gap:8px;background:#c8642d;color:#fff;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none}
+.knop.licht{background:transparent;color:#3b2a1e;box-shadow:inset 0 0 0 1.5px #3b2a1e}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:28px 64px 60px}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#c8642d}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:66px;line-height:1.02;letter-spacing:-.02em;margin-top:18px}
+h1 em{font-style:italic;color:#c8642d}
+.intro{font-size:18px;line-height:1.6;color:#6b5444;margin-top:22px;max-width:470px}
+.knoppen{display:flex;gap:12px;margin-top:32px}
+.feiten{display:flex;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid #e3d5c0}
+.feiten b{display:block;font-family:'Fraunces',serif;font-size:26px}
+.feiten span{font-size:13px;color:#8a7262}
+.foto{position:relative}
+.foto img{width:100%;height:540px;object-fit:cover;border-radius:28px 28px 28px 120px;display:block}
+.kaart{position:absolute;left:-36px;bottom:34px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(59,42,30,.18);display:flex;align-items:center;gap:14px}
+.kaart i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#f6efe4;font-style:normal;font-size:22px}
+.kaart small{display:block;font-size:12px;color:#8a7262}
+.kaart b{font-size:15px}
+.open{position:absolute;right:18px;top:18px;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.open::before{content:'';width:8px;height:8px;border-radius:50%;background:#3a9d5d}
+@media (max-width:700px){
+  .balk{font-size:12px}
+  nav{padding:16px 20px}
+  nav ul,nav .knop{display:none}
+  .menu{display:grid!important}
+  .logo{font-size:20px}.logo span{width:34px;height:34px;font-size:17px}
+  .hero{grid-template-columns:1fr;gap:26px;padding:6px 20px 40px}
+  .foto{order:-1}
+  .foto img{height:300px;border-radius:22px 22px 22px 70px}
+  .kaart{left:12px;bottom:-22px;padding:10px 14px}
+  h1{font-size:42px;margin-top:22px}
+  .intro{font-size:16px}
+  .knoppen{flex-direction:column}
+  .knop{justify-content:center}
+  .feiten{gap:20px}
+  .feiten b{font-size:22px}
+}
+.menu{display:none;place-items:center;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3b2a1e}
+</style>
+</head>
+<body>
+<div class="balk">Vandaag open tot <b>18:00</b> · Zaterdag al om 7:30 open</div>
+<nav>
+<div class="logo"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></svg></span>Bakkerij Kruimel</div>
+<ul><li>Assortiment</li><li>Bestellen</li><li>Over ons</li><li>Contact</li></ul>
+<a class="knop" href="#">Bestel voor zaterdag</a>
+<span class="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a1e" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+</nav>
+<section class="hero">
+<div>
+<span class="label">Ambachtelijke bakker in Assendorp</span>
+<h1>Elke ochtend <em>vers</em> uit de oven.</h1>
+<p class="intro">Zuurdesembrood, krentenbollen en Zwolse blauwvingers. Gebakken met tijd, aandacht en zonder haast.</p>
+<div class="knoppen"><a class="knop" href="#">Bestel voor zaterdag →</a><a class="knop licht" href="#">Bekijk het assortiment</a></div>
+<div class="feiten"><div><b>24 uur</b><span>gerezen zuurdesem</span></div><div><b>6:30</b><span>de oven gaat aan</span></div><div><b>32</b><span>soorten brood</span></div></div>
+</div>
+<div class="foto">
+<img src="fotos/bakker-brood.jpg" alt="">
+<span class="open">Nu geopend</span>
+<div class="kaart"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8642d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></svg></i><div><small>Brood van de week</small><b>Spelt-walnoot</b></div></div>
+</div>
+</section>
+</body>
+</html>

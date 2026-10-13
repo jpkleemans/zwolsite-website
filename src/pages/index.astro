@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/home/Hero.astro';
+import Branches from '../components/home/Branches.astro';
+import Voorbeelden from '../components/home/Voorbeelden.astro';
+import Zwolle from '../components/home/Zwolle.astro';
 import Werkwijze from '../components/home/Werkwijze.astro';
 import Beloftes from '../components/home/Beloftes.astro';
 import Prijzen from '../components/home/Prijzen.astro';
@@ -39,10 +42,13 @@ const bedrijf = {
 <Layout>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(bedrijf)} />
   <Hero />
+  <Branches />
   <Werkwijze />
+  <Voorbeelden />
   <Beloftes />
   <Prijzen />
   <OverMij />
+  <Zwolle />
   <OntwerpAanvragen />
   <Vragen />
 </Layout>

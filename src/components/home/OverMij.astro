@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import portret from '../../assets/images/portret-jan-paul.jpg';
+import handtekening from '../../assets/images/handtekening.png';
 import Icoon from '../Icoon.astro';
 import { site } from '../../data/site';
 ---
 
-<section id="over-mij" aria-labelledby="over-mij-titel" class="py-20 sm:py-28">
+<section id="over-mij" aria-labelledby="over-mij-titel" class="bg-white py-20 sm:py-28">
   <div class="container-site grid items-center gap-10 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-20">
     <div class="in-beeld mx-auto w-full max-w-[22rem]">
       <Image
@@ -31,6 +32,7 @@ import { site } from '../../data/site';
           ontwerp tot de laatste aanpassing. En omdat ik in {site.wijk} woon, kom ik ook graag even langs.
         </p>
       </div>
+      <Image src={handtekening} alt="Handtekening van Jan-Paul" width={124} class="mt-6 h-auto w-[7.75rem] opacity-90" />
       <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-grijs">
         <li class="flex items-center gap-2">
           <Icoon naam="code" class="size-4 text-blauw" />

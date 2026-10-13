@@ -1,6 +1,6 @@
 # zwolsite.nl
 
-De website van Zwolsite: één homepage met werkwijze, beloftes, prijzen, over mij, een formulier om een gratis ontwerp aan te vragen en veelgestelde vragen. Daarnaast een afspraakpagina voor wie de brief krijgt.
+De website van Zwolsite: één homepage met werkwijze, voorbeeldontwerpen, beloftes, prijzen, over mij, een kaart van Zwolle, een formulier om een gratis ontwerp aan te vragen en veelgestelde vragen. Daarnaast een afspraakpagina voor wie de brief krijgt.
 
 Gebouwd met Astro 7 en Tailwind 4, als statische site op Netlify. Lettertype: Fixel (SIL Open Font License), hetzelfde als het logo en de brief.
 
@@ -26,9 +26,10 @@ pnpm check               # typecontrole
 ## Iets aanpassen
 
 - **Gegevens, prijzen en pakketten**: `src/data/site.ts`. Alles wat op meerdere plekken staat (telefoon, adres, KVK, prijzen) komt hiervandaan.
-- **Teksten per sectie**: `src/components/home/`, één bestand per sectie, in de volgorde van de pagina: `Hero`, `Werkwijze`, `Beloftes`, `Prijzen`, `OverMij`, `OntwerpAanvragen`, `Vragen`.
-- **Kleuren en lettergroottes**: bovenaan `src/styles/global.css`. Alleen de huisstijlkleuren bestaan; Tailwinds standaardkleuren staan uit.
-- **Btw-identificatienummer**: vul `btwId` in `src/data/site.ts` in. Het verschijnt dan vanzelf in de footer (dat is verplicht zodra je btw rekent).
+- **Teksten per sectie**: `src/components/home/`, één bestand per sectie, in de volgorde van de pagina: `Hero` (met de mini-schermpjes), `Branches` (de gele band), `Werkwijze`, `Voorbeelden`, `Beloftes`, `Prijzen`, `OverMij`, `Zwolle` (kaart en foto's), `OntwerpAanvragen`, `Vragen`.
+- **Kleuren en lettergroottes**: bovenaan `src/styles/global.css`: navy, blauw en geel op warm papierwit. Alleen deze huisstijlkleuren bestaan; Tailwinds standaardkleuren staan uit.
+- **Kaart, voorbeeldsites en foto's**: hoe die gemaakt zijn en waar de foto's vandaan komen, staat in `bronnen/README.md`.
+- **Btw-identificatienummer**: staat als `btwId` in `src/data/site.ts` en verschijnt in de footer (verplicht zodra je btw rekent).
 
 ## Afspraakpagina persoonlijk maken
 

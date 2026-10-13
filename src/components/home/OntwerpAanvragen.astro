@@ -1,11 +1,14 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from '../../assets/images/avatar-jan-paul.jpg';
 import Icoon from '../Icoon.astro';
 import Veld from '../Veld.astro';
+import { site } from '../../data/site';
 
 const punten = ['Gratis en vrijblijvend', 'Op basis van wat je al hebt', 'Voor ondernemers in Zwolle en omgeving'];
 ---
 
-<section id="ontwerp" aria-labelledby="ontwerp-titel" class="bg-tint py-20 sm:py-28">
+<section id="ontwerp" aria-labelledby="ontwerp-titel" class="bg-white py-20 sm:py-28">
   <div class="container-site grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-20">
     <div class="max-w-xl lg:pt-4">
       <p class="label">Gratis ontwerp</p>
@@ -18,7 +21,7 @@ const punten = ['Gratis en vrijblijvend', 'Op basis van wat je al hebt', 'Voor o
         {
           punten.map((punt) => (
             <li class="flex items-center gap-3">
-              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-white text-blauw shadow-kaart">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-geel-zacht text-navy">
                 <Icoon naam="vink" class="size-3.5" dikte={2.6} />
               </span>
               {punt}
@@ -26,6 +29,15 @@ const punten = ['Gratis en vrijblijvend', 'Op basis van wat je al hebt', 'Voor o
           ))
         }
       </ul>
+      <div class="mt-10 flex max-w-sm items-center gap-4 rounded-2xl border border-lijn bg-papier p-4">
+        <Image src={avatar} alt="" width={112} height={112} class="size-14 shrink-0 rounded-full object-cover" />
+        <div class="leading-snug">
+          <p class="text-[0.9375rem] font-semibold text-navy">Je hoort binnen 1&nbsp;werkdag van me</p>
+          <p class="mt-1 text-sm text-grijs">
+            {site.voornaam} · <a href={site.telefoon.link} class="transition-colors hover:text-blauw">{site.telefoon.weergave}</a>
+          </p>
+        </div>
+      </div>
     </div>
 
     <form
@@ -34,7 +46,7 @@ const punten = ['Gratis en vrijblijvend', 'Op basis van wat je al hebt', 'Voor o
       action="/bedankt/"
       data-netlify="true"
       netlify-honeypot="extra-veld"
-      class="in-beeld rounded-[1.5rem] bg-white p-6 shadow-kaart sm:p-8"
+      class="in-beeld rounded-[1.5rem] border border-lijn bg-papier p-6 sm:p-8"
     >
       <input type="hidden" name="form-name" value="ontwerp-aanvraag" />
       <p class="hidden" aria-hidden="true">

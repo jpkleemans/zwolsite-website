@@ -5,19 +5,20 @@ import { site, whatsappLink } from '../data/site';
 
 const links = [
   { href: '/#werkwijze', label: 'Werkwijze' },
+  { href: '/#voorbeelden', label: 'Voorbeelden' },
   { href: '/#prijzen', label: 'Prijzen' },
   { href: '/#over-mij', label: 'Over mij' },
   { href: '/#vragen', label: 'Vragen' },
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-lijn/80 bg-white/85 backdrop-blur-md backdrop-saturate-150">
+<header class="sticky top-0 z-40 border-b border-lijn/80 bg-papier/85 backdrop-blur-md backdrop-saturate-150">
   <div class="container-site flex h-16 items-center justify-between gap-6 sm:h-[4.25rem]">
     <a href="/" class="-m-1 rounded-md p-1" aria-label="Zwolsite, naar de homepage">
       <Logo width="146" height="24" class="h-6 w-auto text-navy" aria-hidden="true" />
     </a>
 
-    <nav aria-label="Hoofdmenu" class="hidden items-center gap-8 md:flex">
+    <nav aria-label="Hoofdmenu" class="hidden items-center gap-8 lg:flex">
       <ul class="flex items-center gap-7 text-[0.9375rem] font-medium">
         {
           links.map((link) => (
@@ -35,7 +36,7 @@ const links = [
     <button
       type="button"
       popovertarget="mobiel-menu"
-      class="grid size-11 place-items-center rounded-full border border-lijn text-navy transition-colors hover:bg-tint md:hidden"
+      class="grid size-11 place-items-center rounded-full border border-lijn bg-white text-navy transition-colors hover:bg-tint lg:hidden"
       aria-label="Menu openen"
     >
       <Icoon naam="menu" class="size-5" />
@@ -43,7 +44,7 @@ const links = [
   </div>
 </header>
 
-<div id="mobiel-menu" popover class="mobiel-menu md:hidden">
+<div id="mobiel-menu" popover class="mobiel-menu lg:hidden">
   <div class="flex items-center justify-between">
     <span class="label">Menu</span>
     <button

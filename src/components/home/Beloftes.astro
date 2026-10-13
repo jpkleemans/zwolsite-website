@@ -39,7 +39,7 @@ const beloftes: { icoon: IcoonNaam; titel: string; tekst: string }[] = [
 ];
 ---
 
-<section id="waarom" aria-labelledby="waarom-titel" class="py-20 sm:py-28">
+<section id="waarom" aria-labelledby="waarom-titel" class="bg-white py-20 sm:py-28">
   <div class="container-site">
     <SectieKop id="waarom-titel" label="Waarom Zwolsite" titel="Waar je op kunt rekenen">
       Je website moet klanten opleveren, geen zorgen. Daarom zijn de afspraken vooraf duidelijk.
@@ -49,7 +49,7 @@ const beloftes: { icoon: IcoonNaam; titel: string; tekst: string }[] = [
       {
         beloftes.map((belofte) => (
           <li class="in-beeld">
-            <span class="grid size-11 place-items-center rounded-2xl bg-ijs text-blauw">
+            <span class="grid size-11 place-items-center rounded-2xl bg-geel-zacht text-navy">
               <Icoon naam={belofte.icoon} class="size-5" />
             </span>
             <h3 class="mt-4 text-kop-3 font-semibold">{belofte.titel}</h3>
