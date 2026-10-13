@@ -1,16 +1,48 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import Werkwijze from '../components/home/Werkwijze.astro';
+import Beloftes from '../components/home/Beloftes.astro';
+import Prijzen from '../components/home/Prijzen.astro';
+import OverMij from '../components/home/OverMij.astro';
+import OntwerpAanvragen from '../components/home/OntwerpAanvragen.astro';
+import Vragen from '../components/home/Vragen.astro';
+import { site } from '../data/site';
+
+// Gestructureerde gegevens, zodat Google weet wie en waar Zwolsite is.
+const bedrijf = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#bedrijf`,
+  name: site.naam,
+  slogan: site.tagline,
+  description: site.beschrijving,
+  url: site.url,
+  logo: `${site.url}/apple-touch-icon.png`,
+  image: `${site.url}/og.png`,
+  email: site.email,
+  telephone: site.telefoon.internationaal,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.adres.straat,
+    postalCode: site.adres.postcode,
+    addressLocality: site.adres.plaats,
+    addressCountry: 'NL',
+  },
+  areaServed: { '@type': 'City', name: 'Zwolle' },
+  founder: { '@type': 'Person', name: site.eigenaar, jobTitle: site.functie },
+  identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: site.kvk },
+  ...(site.btwId && { vatID: site.btwId }),
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(bedrijf)} />
+  <Hero />
+  <Werkwijze />
+  <Beloftes />
+  <Prijzen />
+  <OverMij />
+  <OntwerpAanvragen />
+  <Vragen />
+</Layout>

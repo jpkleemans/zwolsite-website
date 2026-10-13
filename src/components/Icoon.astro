@@ -1,0 +1,26 @@
+---
+import { iconen, type IcoonNaam } from './iconen';
+
+interface Props {
+  naam: IcoonNaam;
+  class?: string;
+  /** Lijndikte; standaard 2. */
+  dikte?: number;
+}
+
+const { naam, class: klasse, dikte = 2 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={dikte}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class={klasse}
+  set:html={iconen[naam]}
+/>

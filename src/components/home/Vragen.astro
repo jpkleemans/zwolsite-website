@@ -1,0 +1,91 @@
+---
+import Icoon from '../Icoon.astro';
+import { site, prijzen, euro } from '../../data/site';
+
+const vragen = [
+  {
+    vraag: 'Waarom krijg ik een brief met een ontwerp?',
+    antwoord:
+      "Als ik de website van een Zwols bedrijf zie en een idee heb hoe die er vandaag uit zou kunnen zien, maak ik soms alvast een ontwerp. Dat laat meer zien dan een verkooppraatje. Ik gebruik daarvoor alleen je eigen openbare informatie: teksten, foto's en aanbod.",
+  },
+  {
+    vraag: 'Zit ik ergens aan vast?',
+    antwoord: `Nee. Het ontwerp is vrijblijvend: je hebt niets besteld en krijgt geen factuur. Wil je verder, dan betaal je eenmalig ${euro(prijzen.eenmalig.prijs)} voor de website en kies je een onderhoudspakket. Dat is maandelijks opzegbaar.`,
+  },
+  {
+    vraag: 'Blijft mijn domeinnaam van mij?',
+    antwoord:
+      'Ja. Je domeinnaam blijft gewoon op jouw naam staan. Ik zorg er alleen voor dat hij naar de nieuwe website wijst.',
+  },
+  {
+    vraag: 'Blijft mijn e-mail gewoon werken?',
+    antwoord:
+      'Ja. Bij de overstap verander ik alleen waar je website staat; je e-mail laat ik ongemoeid. Dat stemmen we vooraf even samen af.',
+  },
+  {
+    vraag: 'Waarom heb ik een onderhoudspakket nodig?',
+    antwoord: `Een website heeft een plek nodig om te staan (hosting), een domeinnaam en af en toe een update. Dat regel ik vanaf ${euro(prijzen.pakketten[0].prijs)} per maand. Wil je dat ik ook je wijzigingen doe, dan kies je Ontzorgd of Compleet.`,
+  },
+  {
+    vraag: "Wat betekent 'onbeperkt' wijzigingen?",
+    antwoord:
+      "Dat je niet per wijziging of per uur betaalt. Mail of app wat je wilt aanpassen en ik regel het. Bij Ontzorgd gaat het om kleine wijzigingen, zoals teksten, foto's en openingstijden. Bij Compleet ook om grotere, zoals een nieuwe pagina. Wel binnen redelijke grenzen (fair use).",
+  },
+  {
+    vraag: 'Werk je alleen voor bedrijven in Zwolle?',
+    antwoord:
+      'Ik richt me op Zwolle en omgeving, zodat ik ook even langs kan komen. Zit je wat verder weg? Vraag het gerust.',
+  },
+];
+---
+
+<section id="vragen" aria-labelledby="vragen-titel" class="py-20 sm:py-28">
+  <div class="container-site grid gap-10 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-20">
+    <div>
+      <p class="label">Vragen</p>
+      <h2 id="vragen-titel" class="mt-3 text-kop-2 font-semibold">Veelgestelde vragen</h2>
+      <p class="mt-4 text-[1.0625rem] leading-relaxed text-tekst-zacht">
+        Staat je vraag er niet tussen? <a href={`mailto:${site.email}`} class="link">Mail</a>, bel of app me gerust.
+      </p>
+    </div>
+
+    <div class="border-t border-lijn">
+      {
+        vragen.map((item) => (
+          <details name="vragen" class="vraag group border-b border-lijn">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.0625rem] font-semibold text-navy transition-colors hover:text-blauw [&::-webkit-details-marker]:hidden">
+              {item.vraag}
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-navy transition-transform duration-300 group-open:rotate-45">
+                <Icoon naam="plus" class="size-4" />
+              </span>
+            </summary>
+            <p class="pr-12 pb-6 text-[0.9375rem] leading-relaxed text-tekst-zacht">{item.antwoord}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Antwoorden schuiven zacht open, waar de browser dat ondersteunt. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .vraag {
+        interpolate-size: allow-keywords;
+      }
+
+      .vraag::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition:
+          block-size 0.3s ease,
+          content-visibility 0.3s allow-discrete;
+      }
+
+      .vraag[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+</style>

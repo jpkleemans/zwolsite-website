@@ -1,0 +1,70 @@
+---
+import Icoon from '../Icoon.astro';
+import Veld from '../Veld.astro';
+
+const punten = ['Gratis en vrijblijvend', 'Op basis van wat je al hebt', 'Voor ondernemers in Zwolle en omgeving'];
+---
+
+<section id="ontwerp" aria-labelledby="ontwerp-titel" class="bg-tint py-20 sm:py-28">
+  <div class="container-site grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-20">
+    <div class="max-w-xl lg:pt-4">
+      <p class="label">Gratis ontwerp</p>
+      <h2 id="ontwerp-titel" class="mt-3 text-kop-2 font-semibold">Benieuwd hoe jouw website eruit kan zien?</h2>
+      <p class="mt-4 text-[1.0625rem] leading-relaxed text-tekst-zacht">
+        Nog geen ontwerp van mij gekregen? Vraag er dan zelf een aan. Ik maak het op basis van je huidige website of
+        social media en laat het je zien. Bevalt het, dan zetten we het live. Zo niet, dan zit je nergens aan vast.
+      </p>
+      <ul class="mt-8 space-y-3 text-[0.9375rem]">
+        {
+          punten.map((punt) => (
+            <li class="flex items-center gap-3">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-white text-blauw shadow-kaart">
+                <Icoon naam="vink" class="size-3.5" dikte={2.6} />
+              </span>
+              {punt}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <form
+      name="ontwerp-aanvraag"
+      method="POST"
+      action="/bedankt/"
+      data-netlify="true"
+      netlify-honeypot="extra-veld"
+      class="in-beeld rounded-[1.5rem] bg-white p-6 shadow-kaart sm:p-8"
+    >
+      <input type="hidden" name="form-name" value="ontwerp-aanvraag" />
+      <p class="hidden" aria-hidden="true">
+        <label>Laat dit veld leeg: <input name="extra-veld" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <Veld naam="bedrijf" label="Bedrijfsnaam" verplicht autocomplete="organization" class="sm:col-span-2" />
+        <Veld
+          naam="website"
+          label="Huidige website of social media"
+          hint="Optioneel"
+          placeholder="bijv. jouwbedrijf.nl"
+          inputmode="url"
+          class="sm:col-span-2"
+        />
+        <Veld naam="naam" label="Je naam" verplicht autocomplete="name" />
+        <Veld naam="telefoon" type="tel" label="Telefoonnummer" hint="Optioneel" autocomplete="tel" />
+        <Veld naam="email" type="email" label="E-mailadres" verplicht autocomplete="email" class="sm:col-span-2" />
+        <Veld naam="bericht" type="textarea" label="Wil je nog iets kwijt?" hint="Optioneel" class="sm:col-span-2" />
+      </div>
+
+      <button type="submit" class="knop knop-primair mt-7 w-full sm:w-auto">
+        Vraag gratis ontwerp aan
+        <Icoon naam="pijl" class="pijl" />
+      </button>
+      <p class="mt-4 text-[0.8125rem] leading-relaxed text-grijs">
+        Ik gebruik je gegevens alleen om contact met je op te nemen over je aanvraag. Meer daarover lees je in de{' '}
+        <a href="/privacy/" class="link">privacyverklaring</a>.
+      </p>
+    </form>
+  </div>
+</section>

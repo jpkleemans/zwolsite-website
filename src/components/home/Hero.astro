@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../../assets/images/avatar-jan-paul.jpg';
+import Icoon from '../Icoon.astro';
+import { site } from '../../data/site';
+---
+
+<section aria-labelledby="hero-titel" class="border-b border-lijn/80">
+  <div class="container-site flex flex-col items-center pt-16 pb-16 text-center sm:pt-28 sm:pb-24">
+    <p
+      class="binnenkomst inline-flex items-center gap-2 rounded-full bg-ijs py-1.5 pr-3.5 pl-3 text-[0.8125rem] font-medium text-blauw"
+      style="--volgorde: 0"
+    >
+      <Icoon naam="pin" class="size-3.5" />
+      {site.functie} uit {site.wijk}
+    </p>
+
+    <h1 id="hero-titel" class="binnenkomst mt-6 max-w-4xl text-kop-1 font-semibold" style="--volgorde: 1">
+      Websites voor Zwolse bedrijven.
+      <span class="block text-blauw">Volledig ontzorgd.</span>
+    </h1>
+
+    <p class="binnenkomst mt-6 max-w-[37rem] text-[1.0625rem] leading-relaxed text-tekst-zacht" style="--volgorde: 2">
+      Ik ontwerp en bouw je nieuwe website en regel daarna alles: hosting, domeinnaam, updates en aanpassingen. Jij
+      hebt één vast aanspreekpunt, gewoon hier in Zwolle.
+    </p>
+
+    <div class="binnenkomst mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style="--volgorde: 3">
+      <a href={site.afspraak.pad} class="knop knop-primair">
+        Plan een gesprek
+        <Icoon naam="pijl" class="pijl" />
+      </a>
+      <a href="#ontwerp" class="knop knop-secundair">Vraag een gratis ontwerp aan</a>
+    </div>
+
+    <div
+      class="binnenkomst mt-12 inline-flex items-center gap-3 rounded-full border border-lijn bg-white py-1.5 pr-5 pl-1.5 text-left"
+      style="--volgorde: 4"
+    >
+      <Image src={avatar} alt="" width={80} height={80} loading="eager" class="size-10 rounded-full object-cover" />
+      <p class="text-sm leading-snug text-grijs">
+        <span class="font-semibold text-navy">{site.eigenaar}</span><span class="hidden sm:inline"> · je vaste aanspreekpunt</span><br />
+        Reactie binnen 1&nbsp;werkdag
+      </p>
+    </div>
+  </div>
+</section>

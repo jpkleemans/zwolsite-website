@@ -1,0 +1,62 @@
+---
+import SectieKop from '../SectieKop.astro';
+import Icoon from '../Icoon.astro';
+import type { IcoonNaam } from '../iconen';
+
+// Wat een ondernemer wil weten voordat hij in zee gaat: wat kost het, zit ik eraan vast,
+// kost het mij tijd en kan ik iemand bereiken. Daarna pas: mobiel, snelheid en vindbaarheid.
+const beloftes: { icoon: IcoonNaam; titel: string; tekst: string }[] = [
+  {
+    icoon: 'oog',
+    titel: 'Eerst zien, dan beslissen',
+    tekst: 'Ik maak eerst een ontwerp. Bevalt het niet? Dan betaal je niets en zit je nergens aan vast.',
+  },
+  {
+    icoon: 'euro',
+    titel: 'Vaste prijzen',
+    tekst: '€\u00a0495 eenmalig en daarna een vast bedrag per maand. Geen uurtje-factuurtje en geen verrassingen achteraf.',
+  },
+  {
+    icoon: 'persoon',
+    titel: 'Eén vast aanspreekpunt',
+    tekst: 'Je hebt gewoon mij aan de lijn, via mail, telefoon of WhatsApp. Je krijgt altijd binnen 1\u00a0werkdag reactie.',
+  },
+  {
+    icoon: 'sleutel',
+    titel: 'Jij houdt de regie',
+    tekst: 'Je domeinnaam blijft op jouw naam staan en elk onderhoudspakket is maandelijks opzegbaar.',
+  },
+  {
+    icoon: 'mobiel',
+    titel: 'Mooi op elke telefoon',
+    tekst: 'De meeste bezoekers komen via hun telefoon. Daar ontwerp ik eerst voor, en op de computer is het net zo goed.',
+  },
+  {
+    icoon: 'bliksem',
+    titel: 'Snel, veilig en vindbaar',
+    tekst: "Kant-en-klare pagina's zonder database of plug-ins. Google krijgt je adres, telefoon en openingstijden netjes mee.",
+  },
+];
+---
+
+<section id="waarom" aria-labelledby="waarom-titel" class="py-20 sm:py-28">
+  <div class="container-site">
+    <SectieKop id="waarom-titel" label="Waarom Zwolsite" titel="Waar je op kunt rekenen">
+      Je website moet klanten opleveren, geen zorgen. Daarom zijn de afspraken vooraf duidelijk.
+    </SectieKop>
+
+    <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        beloftes.map((belofte) => (
+          <li class="in-beeld">
+            <span class="grid size-11 place-items-center rounded-2xl bg-ijs text-blauw">
+              <Icoon naam={belofte.icoon} class="size-5" />
+            </span>
+            <h3 class="mt-4 text-kop-3 font-semibold">{belofte.titel}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-grijs">{belofte.tekst}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import SectieKop from '../SectieKop.astro';
+
+const stappen = [
+  {
+    titel: 'Ik maak een ontwerp',
+    tekst: "Op basis van je huidige website, met je eigen teksten, foto's en aanbod. Vrijblijvend.",
+  },
+  {
+    titel: 'We lopen het samen door',
+    tekst: 'In 30 minuten, bij jou op de zaak of online. Ik laat alles werkend zien en neem je wensen mee.',
+  },
+  {
+    titel: 'Ik zet het live',
+    tekst: 'Ik verwerk je wensen en regel de overstap, ook je domeinnaam. Die blijft gewoon op jouw naam staan.',
+  },
+  {
+    titel: 'Ik blijf je aanspreekpunt',
+    tekst: 'Hosting, updates en back-ups regel ik. Iets aanpassen? Mail of app het me, ik regel de rest.',
+  },
+];
+---
+
+<section id="werkwijze" aria-labelledby="werkwijze-titel" class="bg-tint py-20 sm:py-28">
+  <div class="container-site">
+    <SectieKop id="werkwijze-titel" label="Werkwijze" titel="Van eerste ontwerp tot live, zonder gedoe">
+      Je hoeft geen briefing te schrijven of offertes te vergelijken. Ik maak eerst een ontwerp, daarna beslis jij.
+    </SectieKop>
+
+    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        stappen.map((stap, i) => (
+          <li class="in-beeld rounded-[1.25rem] bg-white p-6 shadow-kaart">
+            <span
+              class="grid size-8 place-items-center rounded-full bg-navy text-[0.8125rem] font-semibold text-white"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <h3 class="mt-5 text-kop-3 font-semibold">{stap.titel}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-grijs">{stap.tekst}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

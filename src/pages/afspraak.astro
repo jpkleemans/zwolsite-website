@@ -1,0 +1,239 @@
+---
+/**
+ * Afspraakpagina, waar de QR-code in de brief naartoe wijst.
+ *
+ * Persoonlijk maken kan met parameters in de link, bijvoorbeeld:
+ *   https://zwolsite.nl/afspraak/?voor=Dierenkliniek%20Ittersum&naam=Arjen
+ * Dan staat de bedrijfsnaam op de pagina en gaat die als notitie mee naar Cal.com,
+ * zodat je bij de boeking meteen ziet over welk ontwerp het gaat.
+ * Zonder parameters is het de algemene versie.
+ */
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import avatar from '../assets/images/avatar-jan-paul.jpg';
+import Icoon from '../components/Icoon.astro';
+import { site, whatsappLink } from '../data/site';
+---
+
+<Layout
+  title="Plan een gesprek"
+  description="Plan een gesprek van 30 minuten met Jan-Paul van Zwolsite. Bij jou op de zaak of online, en helemaal vrijblijvend."
+  gesprekBlok={false}
+>
+  <link slot="head" rel="preconnect" href="https://app.cal.com" />
+
+  <section class="py-12 sm:py-20">
+    <div
+      class="container-site grid gap-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10"
+    >
+      <!-- Intro: algemeen, of persoonlijk als de link uit de brief komt -->
+      <div class="lg:col-start-1 lg:row-start-1">
+        <p
+          class="inline-flex max-w-full items-center gap-2 rounded-full bg-ijs py-1.5 pr-3.5 pl-3 text-[0.8125rem] font-medium text-blauw"
+        >
+          <Icoon naam="kalender" class="size-3.5 shrink-0" />
+          <span data-algemeen>Gesprek van 30 minuten</span>
+          <span data-persoonlijk hidden class="truncate">Voor <span data-veld="voor"></span></span>
+        </p>
+
+        <h1 class="mt-5 text-[clamp(1.875rem,1.5rem+1.5vw,2.375rem)] leading-[1.1] font-semibold tracking-[-0.022em]">
+          <span data-algemeen>Plan een gesprek</span>
+          <span data-persoonlijk hidden>Zullen we je nieuwe website doornemen?</span>
+        </h1>
+
+        <p class="mt-5 text-[1.0625rem] leading-relaxed text-tekst-zacht">
+          <span data-algemeen>
+            In 30 minuten bespreken we wat je nodig hebt en hoe ik je kan helpen. Ik kom graag even langs, of we doen
+            het online: wat jij het fijnst vindt.
+          </span>
+          <span data-persoonlijk hidden>
+            <span data-veld="groet">Leuk dat je kijkt!</span> In 30 minuten lopen we het ontwerp samen door. Ik laat de
+            website werkend zien op je telefoon en neem je wensen mee.
+          </span>
+        </p>
+      </div>
+
+      <script is:inline>
+        // Persoonlijke versie als de link ?voor=… (en eventueel &naam=…) bevat.
+        // Alleen platte tekst, nooit HTML: de waarden komen uit de adresbalk.
+        (function () {
+          var params = new URLSearchParams(location.search);
+          var schoon = function (waarde, max) {
+            return (waarde || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+          };
+          var voor = schoon(params.get('voor'), 80);
+          var naam = schoon(params.get('naam'), 40);
+          window.zwolsiteAfspraak = { voor: voor, naam: naam };
+          if (!voor) return;
+
+          document.querySelectorAll('[data-algemeen]').forEach(function (el) { el.hidden = true; });
+          document.querySelectorAll('[data-persoonlijk]').forEach(function (el) { el.hidden = false; });
+          document.querySelectorAll('[data-veld="voor"]').forEach(function (el) { el.textContent = voor; });
+          if (naam) {
+            document.querySelectorAll('[data-veld="groet"]').forEach(function (el) {
+              el.textContent = 'Hoi ' + naam + ', leuk dat je kijkt!';
+            });
+          }
+          document.title = 'Gesprek over de website van ' + voor + ' · Zwolsite';
+        })();
+      </script>
+
+      <!-- De agenda van Cal.com -->
+      <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div class="relative overflow-hidden rounded-[1.5rem] border border-lijn bg-white shadow-kaart">
+          <div id="agenda" class="min-h-[38rem] px-1 py-2 sm:px-2"></div>
+          <div
+            data-agenda-status
+            class="absolute inset-0 grid place-items-center bg-white p-8 text-center text-[0.9375rem] text-grijs"
+            role="status"
+          >
+            <p data-laden class="flex items-center gap-3">
+              <span class="size-4 animate-spin rounded-full border-2 border-lijn border-t-blauw"></span>
+              Agenda laden…
+            </p>
+            <p data-mislukt hidden class="max-w-sm">
+              De agenda laadt niet. Geen probleem: open hem direct op{' '}
+              <a data-agenda-link href={site.afspraak.calUrl} class="link" target="_blank" rel="noopener">cal.com</a>,
+              of bel of app me even.
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-grijs">
+          Werkt de agenda niet goed?{' '}
+          <a data-agenda-link href={site.afspraak.calUrl} class="link" target="_blank" rel="noopener">Open hem op cal.com</a>.
+        </p>
+      </div>
+
+      <!-- Wat je kunt verwachten, en wie je spreekt -->
+      <div class="lg:col-start-1 lg:row-start-2">
+        <ul class="space-y-3.5 text-[0.9375rem]">
+          <li class="flex items-center gap-3">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-blauw">
+              <Icoon naam="klok" class="size-4" />
+            </span>
+            30 minuten
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-blauw">
+              <Icoon naam="winkel" class="size-4" />
+            </span>
+            Bij jou op de zaak, of online
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-blauw">
+              <Icoon naam="schild" class="size-4" />
+            </span>
+            Vrijblijvend: je zit nergens aan vast
+          </li>
+        </ul>
+
+        <div class="mt-8 border-t border-lijn pt-8">
+          <div class="flex items-center gap-3.5">
+            <Image src={avatar} alt="" width={96} height={96} class="size-12 rounded-full object-cover" />
+            <div class="leading-snug">
+              <p class="font-semibold text-navy">{site.eigenaar}</p>
+              <p class="text-sm text-grijs">{site.functie} · {site.naam}</p>
+            </div>
+          </div>
+          <p class="mt-6 text-sm text-grijs">Liever bellen of appen?</p>
+          <div class="mt-3 flex flex-wrap gap-2.5">
+            <a href={site.telefoon.link} class="knop knop-secundair px-4 py-3 text-sm">
+              <Icoon naam="telefoon" />
+              {site.telefoon.weergave}
+            </a>
+            <a data-whatsapp href={whatsappLink('Hoi Jan-Paul, ik wil graag een afspraak maken.')} class="knop knop-secundair px-4 py-3 text-sm">
+              <Icoon naam="chat" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ calLink: site.afspraak.calLink, calUrl: site.afspraak.calUrl, whatsapp: site.whatsapp }}>
+    var gegevens = window.zwolsiteAfspraak || { voor: '', naam: '' };
+
+    // Wat we alvast invullen in het boekingsformulier van Cal.com.
+    var invullen = {};
+    if (gegevens.voor) {
+      invullen.notes = 'Over het ontwerp voor ' + gegevens.voor;
+      // Maak je in Cal.com een boekingsvraag met de identifier "voor", dan komt de naam ook daar in.
+      invullen.voor = gegevens.voor;
+      invullen['metadata[voor]'] = gegevens.voor;
+    }
+    if (gegevens.naam) invullen.name = gegevens.naam;
+
+    // Ook de reservelinks en WhatsApp krijgen dat mee.
+    var query = new URLSearchParams(invullen);
+    query.delete('metadata[voor]');
+    document.querySelectorAll('[data-agenda-link]').forEach(function (link) {
+      link.href = calUrl + (query.toString() ? '?' + query.toString() : '');
+    });
+    if (gegevens.voor) {
+      var bericht = 'Hoi Jan-Paul, ik kreeg je brief over de nieuwe website van ' + gegevens.voor + '.';
+      document.querySelectorAll('[data-whatsapp]').forEach(function (link) {
+        link.href = whatsapp + '?text=' + encodeURIComponent(bericht);
+      });
+    }
+
+    // Officiële embedcode van Cal.com: laadt embed.js en zet aanroepen in de wachtrij.
+    (function (C, A, L) {
+      var p = function (a, ar) { a.q.push(ar); };
+      var d = C.document;
+      C.Cal = C.Cal || function () {
+        var cal = C.Cal;
+        var ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement('script')).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          var api = function () { p(api, arguments); };
+          var namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ['initNamespace', namespace]);
+          } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+    Cal('init', 'gesprek', { origin: 'https://app.cal.com' });
+    Cal.ns.gesprek('inline', {
+      elementOrSelector: '#agenda',
+      calLink: calLink,
+      config: Object.assign({ layout: 'month_view', theme: 'light' }, invullen),
+    });
+    Cal.ns.gesprek('ui', {
+      theme: 'light',
+      cssVarsPerTheme: { light: { 'cal-brand': '#001f3f' } },
+      hideEventTypeDetails: true,
+      layout: 'month_view',
+    });
+
+    // Laadmelding weg zodra de agenda er staat; na een tijdje een uitweg als het niet lukt.
+    var status = document.querySelector('[data-agenda-status]');
+    var klaar = false;
+    Cal.ns.gesprek('on', {
+      action: 'linkReady',
+      callback: function () {
+        klaar = true;
+        if (status) status.hidden = true;
+      },
+    });
+    var mislukt = function () {
+      if (klaar || !status) return;
+      status.querySelector('[data-laden]').hidden = true;
+      status.querySelector('[data-mislukt]').hidden = false;
+    };
+    Cal.ns.gesprek('on', { action: 'linkFailed', callback: mislukt });
+    setTimeout(mislukt, 15000);
+  </script>
+</Layout>

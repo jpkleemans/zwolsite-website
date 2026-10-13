@@ -1,0 +1,23 @@
+---
+/** Label, kop en korte intro bovenaan een sectie. */
+interface Props {
+  id: string;
+  label: string;
+  titel: string;
+  class?: string;
+}
+
+const { id, label, titel, class: klasse } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', klasse]}>
+  <p class="label">{label}</p>
+  <h2 id={id} class="mt-3 text-kop-2 font-semibold">{titel}</h2>
+  {
+    Astro.slots.has('default') && (
+      <p class="mt-4 text-[1.0625rem] leading-relaxed text-tekst-zacht">
+        <slot />
+      </p>
+    )
+  }
+</div>

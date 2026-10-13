@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /** Paginatitel; zonder titel wordt het "Zwolsite · Websites voor Zwolse bedrijven". */
+  title?: string;
+  description?: string;
+  /** Niet laten indexeren door zoekmachines (bijv. de bedankpagina). */
+  noindex?: boolean;
+  /** Het navy blok "Zullen we het even doornemen?" boven de footer. */
+  gesprekBlok?: boolean;
+}
+
+const { title, description = site.beschrijving, noindex = false, gesprekBlok = true } = Astro.props;
+
+const volledigeTitel = title ? `${title} · ${site.naam}` : `${site.naam} · ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogAfbeelding = new URL('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{volledigeTitel}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={site.naam} />
+    <meta property="og:title" content={volledigeTitel} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogAfbeelding} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zwolsite: websites voor Zwolse bedrijven, volledig ontzorgd." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-fixel-text" preload={[{ weight: 400 }, { weight: 600 }]} />
+    <Font cssVariable="--font-fixel-display" preload={[{ weight: 600 }]} />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <a
+      href="#inhoud"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Direct naar de inhoud
+    </a>
+    <Header />
+    <main id="inhoud">
+      <slot />
+    </main>
+    <Footer gesprekBlok={gesprekBlok} />
+  </body>
+</html>

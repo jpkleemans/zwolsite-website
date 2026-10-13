@@ -1,43 +1,56 @@
-# Astro Starter Kit: Minimal
+# zwolsite.nl
 
-```sh
-pnpm create astro@latest -- --template minimal
+De website van Zwolsite: één homepage met werkwijze, beloftes, prijzen, over mij, een formulier om een gratis ontwerp aan te vragen en veelgestelde vragen. Daarnaast een afspraakpagina voor wie de brief krijgt.
+
+Gebouwd met Astro 7 en Tailwind 4, als statische site op Netlify. Lettertype: Fixel (SIL Open Font License), hetzelfde als het logo en de brief.
+
+## Pagina's
+
+| Pad | Wat |
+| --- | --- |
+| `/` | Homepage |
+| `/afspraak/` | Gesprek plannen via de Cal.com-agenda (`zwolsite/30min`). Hier wijst de QR-code in de brief naartoe. |
+| `/bedankt/` | Na het versturen van het formulier. Staat niet in Google. |
+| `/privacy/` | Privacyverklaring |
+| `/404` | Pagina niet gevonden |
+
+## Gebruik
+
+```bash
+pnpm install
+astro dev --background   # devserver op de achtergrond (stop met: astro dev stop)
+pnpm build               # productiebuild in dist/
+pnpm check               # typecontrole
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Iets aanpassen
 
-## 🚀 Project Structure
+- **Gegevens, prijzen en pakketten**: `src/data/site.ts`. Alles wat op meerdere plekken staat (telefoon, adres, KVK, prijzen) komt hiervandaan.
+- **Teksten per sectie**: `src/components/home/`, één bestand per sectie, in de volgorde van de pagina: `Hero`, `Werkwijze`, `Beloftes`, `Prijzen`, `OverMij`, `OntwerpAanvragen`, `Vragen`.
+- **Kleuren en lettergroottes**: bovenaan `src/styles/global.css`. Alleen de huisstijlkleuren bestaan; Tailwinds standaardkleuren staan uit.
+- **Btw-identificatienummer**: vul `btwId` in `src/data/site.ts` in. Het verschijnt dan vanzelf in de footer (dat is verplicht zodra je btw rekent).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Afspraakpagina persoonlijk maken
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Met parameters in de link wordt de afspraakpagina persoonlijk:
+
+```
+https://zwolsite.nl/afspraak/?voor=Dierenkliniek%20Ittersum&naam=Arjen
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- `voor`: de bedrijfsnaam. Die staat dan op de pagina ("Voor Dierenkliniek Ittersum") en gaat mee naar Cal.com: als notitie ("Over het ontwerp voor …"), als `metadata[voor]` (zichtbaar in webhooks en de API) en als antwoord op een boekingsvraag met identifier `voor`, als je die aanmaakt.
+- `naam`: de voornaam. De pagina begint dan met "Hoi Arjen" en de naam staat alvast in het boekingsformulier.
+- Zonder parameters is het de algemene versie.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Gebruik in de QR-code de link mét slash (`/afspraak/?…`), dan is er geen doorverwijzing nodig. In de brieftekst kan gewoon `zwolsite.nl/afspraak` staan.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Tip: het notitieveld staat in je Cal.com-event nu waarschijnlijk verborgen. Wil je de bedrijfsnaam zeker in je boekingsmail zien, maak dan het notitieveld zichtbaar, of voeg onder *Geavanceerd → Boekingsvragen* een kort tekstveld toe met identifier `voor`.
 
-## 🧞 Commands
+## Netlify
 
-All commands are run from the root of the project, from a terminal:
+De instellingen staan in `netlify.toml` (build, Node-versie, headers). Bij een nieuwe site:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Koppel de repository in Netlify. Build command en publish directory komen uit `netlify.toml`.
+2. Zet **formulierdetectie** aan: *Site configuration → Forms → Enable form detection*. Bij nieuwe sites staat die standaard uit. Deploy daarna opnieuw.
+3. Stel onder *Forms → Form notifications* in dat aanvragen van het formulier `ontwerp-aanvraag` naar je mail gaan.
+4. Koppel het domein `zwolsite.nl` (met `www` als doorverwijzing) en laat Netlify het https-certificaat regelen.

@@ -1,0 +1,94 @@
+---
+import LogoWit from '../assets/logo/logo-wit.svg';
+import Icoon from './Icoon.astro';
+import { site, whatsappLink } from '../data/site';
+
+interface Props {
+  /** Het blok "Zullen we het even doornemen?" bovenaan de footer. */
+  gesprekBlok?: boolean;
+}
+
+const { gesprekBlok = true } = Astro.props;
+const jaar = new Date().getFullYear();
+---
+
+<footer class="bg-navy text-mist">
+  {
+    gesprekBlok && (
+      <section aria-labelledby="gesprek-titel" class="container-site py-20 sm:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+          <div class="max-w-xl">
+            <h2 id="gesprek-titel" class="text-kop-2 font-semibold text-white">
+              Zullen we het even doornemen?
+            </h2>
+            <p class="mt-4 text-[1.0625rem] leading-relaxed">
+              Plan een gesprek van 30 minuten. Ik kom graag even langs, of we doen het online. Liever eerst iets
+              vragen? Bel, mail of app me gerust.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href={site.afspraak.pad} class="knop knop-wit">
+              Plan een gesprek
+              <Icoon naam="pijl" class="pijl" />
+            </a>
+            <a href={whatsappLink()} class="knop knop-op-navy">
+              <Icoon naam="chat" />
+              App me
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="container-site">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 py-12 text-[0.9375rem] leading-relaxed lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div class="col-span-2 lg:col-span-1">
+        <a href="/" class="-m-1 inline-block rounded-md p-1" aria-label="Zwolsite, naar de homepage">
+          <LogoWit width="134" height="22" class="h-[22px] w-auto text-white" aria-hidden="true" />
+        </a>
+        <p class="mt-4">{site.tagline}.<br />Volledig ontzorgd.</p>
+      </div>
+
+      <div>
+        <h2 class="font-sans text-sm font-semibold text-white">Contact</h2>
+        <ul class="mt-3 space-y-1.5">
+          <li>
+            <a href={`mailto:${site.email}`} class="transition-colors hover:text-white">{site.email}</a>
+          </li>
+          <li>
+            <a href={site.telefoon.link} class="transition-colors hover:text-white">{site.telefoon.weergave}</a>
+          </li>
+          <li>
+            <a href={whatsappLink()} class="transition-colors hover:text-white">WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-sans text-sm font-semibold text-white">Adres</h2>
+        <address class="mt-3 not-italic">
+          {site.naam}<br />
+          {site.adres.straat}<br />
+          {site.adres.postcode} {site.adres.plaats}
+        </address>
+      </div>
+
+      <div>
+        <h2 class="font-sans text-sm font-semibold text-white">Gegevens</h2>
+        <ul class="mt-3 space-y-1.5">
+          <li>KVK {site.kvk}</li>
+          {site.btwId && <li>Btw-id {site.btwId}</li>}
+          <li>
+            <a href="/privacy/" class="transition-colors hover:text-white">Privacyverklaring</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-white/10 py-6 text-[0.8125rem]">
+      <p>© {jaar} {site.naam}</p>
+      <p>Gemaakt in {site.wijk}</p>
+    </div>
+  </div>
+</footer>

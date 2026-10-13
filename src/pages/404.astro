@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icoon from '../components/Icoon.astro';
+import { site } from '../data/site';
+---
+
+<Layout title="Pagina niet gevonden" noindex>
+  <section class="py-24 sm:py-32">
+    <div class="container-site flex max-w-2xl flex-col items-center text-center">
+      <p class="label">Foutmelding 404</p>
+      <h1 class="mt-4 text-kop-2 font-semibold">Deze pagina bestaat niet (meer)</h1>
+      <p class="mt-4 text-[1.0625rem] leading-relaxed text-tekst-zacht">
+        Misschien is de link niet helemaal goed overgenomen. Kom je van de brief? Dan vind je de afspraakpagina op{' '}
+        <a href={site.afspraak.pad} class="link">zwolsite.nl/afspraak</a>.
+      </p>
+      <div class="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <a href="/" class="knop knop-secundair">
+          <Icoon naam="pijl-links" />
+          Naar de homepage
+        </a>
+        <a href={site.afspraak.pad} class="knop knop-primair">
+          Plan een gesprek
+          <Icoon naam="pijl" class="pijl" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
