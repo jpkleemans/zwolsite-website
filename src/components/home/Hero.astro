@@ -1,123 +1,202 @@
 ---
-import { Image } from 'astro:assets';
-import avatar from '../../assets/images/avatar-jan-paul.jpg';
+import Straat from '../../assets/illustraties/straat.svg';
 import Icoon from '../Icoon.astro';
 import { site } from '../../data/site';
-
-// Mini-schermpjes: laten zien hoe het werkt. Op brede schermen zweven ze rond de kop,
-// daaronder staan ze in een rijtje dat je opzij kunt swipen.
-const kaart = 'zweef w-[15rem] shrink-0 snap-center rounded-[1.1rem] bg-white text-left shadow-zwevend xl:absolute';
 ---
 
-<section aria-labelledby="hero-titel" class="overflow-hidden border-b border-lijn/80">
-  <div class="container-site relative flex flex-col items-center pt-16 text-center sm:pt-28 xl:pb-28">
-    <p
-      class="binnenkomst inline-flex items-center gap-2.5 rounded-full border border-lijn bg-white py-1.5 pr-3.5 pl-3 text-[0.8125rem] font-medium text-navy"
-      style="--volgorde: 0"
-    >
-      <span class="size-2 rounded-full bg-geel"></span>
-      {site.functie} uit {site.wijk}
-    </p>
-
-    <h1 id="hero-titel" class="binnenkomst mt-6 max-w-4xl text-kop-1 font-semibold" style="--volgorde: 1">
+<section aria-labelledby="hero-titel" class="overflow-hidden">
+  <div class="container-site flex flex-col items-center pt-16 pb-12 text-center sm:pt-28 sm:pb-16">
+    <h1 id="hero-titel" class="binnenkomst max-w-4xl text-kop-1 font-semibold" style="--volgorde: 0">
       Websites voor Zwolse bedrijven.
       <span class="block text-blauw">Volledig ontzorgd.</span>
     </h1>
 
-    <p class="binnenkomst mt-6 max-w-[37rem] text-[1.0625rem] leading-relaxed text-tekst-zacht" style="--volgorde: 2">
+    <p class="binnenkomst mt-6 max-w-[37rem] text-[1.0625rem] leading-relaxed text-tekst-zacht" style="--volgorde: 1">
       Ik ontwerp en bouw je nieuwe website en regel daarna alles: hosting, domeinnaam, updates en aanpassingen. Jij
       hebt één vast aanspreekpunt, gewoon hier in Zwolle.
     </p>
 
-    <div class="binnenkomst mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style="--volgorde: 3">
+    <div class="binnenkomst mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style="--volgorde: 2">
       <a href={site.afspraak.pad} class="knop knop-primair">
         Plan een gesprek
         <Icoon naam="pijl" class="pijl" />
       </a>
       <a href="#ontwerp" class="knop knop-secundair">Vraag een gratis ontwerp aan</a>
     </div>
-
-    <div
-      class="binnenkomst mt-12 inline-flex items-center gap-3 rounded-full border border-lijn bg-white py-1.5 pr-5 pl-1.5 text-left"
-      style="--volgorde: 4"
-    >
-      <Image src={avatar} alt="" width={80} height={80} loading="eager" class="size-10 rounded-full object-cover" />
-      <p class="text-sm leading-snug text-grijs">
-        <span class="font-semibold text-navy">{site.eigenaar}</span><span class="hidden sm:inline">{' '}· je vaste aanspreekpunt</span><br />
-        Reactie binnen 1&nbsp;werkdag
-      </p>
-    </div>
-
-    <div
-      aria-hidden="true"
-      class="binnenkomst -mx-5 mt-12 flex w-[calc(100%+2.5rem)] items-start snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-2 pb-12 [scrollbar-width:none] sm:-mx-8 sm:w-[calc(100%+4rem)] sm:justify-center-safe sm:px-8 xl:contents [&::-webkit-scrollbar]:hidden"
-      style="--volgorde: 5"
-    >
-      <!-- Een klant appt een wijziging -->
-      <div class:list={[kaart, 'p-3.5 xl:top-[19rem] xl:left-2 xl:-rotate-3']} style="--vertraging: -1s">
-        <div class="flex items-center gap-2.5">
-          <span class="grid size-8 place-items-center rounded-full bg-geel-zacht text-[0.8125rem] font-semibold text-navy">S</span>
-          <div class="leading-tight">
-            <p class="text-[0.8125rem] font-semibold text-navy">Sanne</p>
-            <p class="text-[0.6875rem] text-grijs">via WhatsApp · 09:12</p>
-          </div>
-        </div>
-        <p class="mt-2.5 rounded-[0.8rem] rounded-bl-sm bg-tint px-3 py-2 text-[0.8125rem] leading-snug text-tekst">
-          Kun je de nieuwe openingstijden erop zetten?
-        </p>
-        <p
-          class="mt-1.5 ml-auto flex w-max items-center gap-1.5 rounded-[0.8rem] rounded-br-sm bg-navy px-3 py-2 text-[0.8125rem] text-white"
-        >
-          Staat erop!
-          <Icoon naam="vink" class="size-3.5 text-geel" dikte={3} />
-        </p>
-      </div>
-
-      <!-- Een gesprek in de agenda -->
-      <div class:list={[kaart, 'flex items-center gap-3 p-3 xl:top-[34rem] xl:left-11 xl:rotate-2']} style="--vertraging: -4s">
-        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-geel text-navy">
-          <Icoon naam="kalender" class="size-5" />
-        </span>
-        <div class="leading-tight">
-          <p class="text-[0.8125rem] font-semibold text-navy">Gesprek gepland</p>
-          <p class="mt-0.5 text-xs text-grijs">Donderdag · 10:30</p>
-          <p class="text-xs text-grijs">Bij jou op de zaak</p>
-        </div>
-      </div>
-
-      <!-- Net live gezet -->
-      <div class:list={[kaart, 'overflow-hidden xl:top-10 xl:right-3 xl:rotate-3']} style="--vertraging: -2.5s">
-        <div class="flex items-center gap-1.5 border-b border-lijn bg-papier px-2.5 py-2">
-          <span class="size-1.5 rounded-full bg-mist"></span>
-          <span class="size-1.5 rounded-full bg-mist"></span>
-          <span class="size-1.5 rounded-full bg-mist"></span>
-          <span class="ml-1.5 flex-1 rounded-md border border-lijn bg-white px-2 py-0.5 text-[0.6875rem] text-grijs">jouwbedrijf.nl</span>
-        </div>
-        <div class="flex items-center justify-between gap-2 p-3">
-          <div class="leading-tight">
-            <p class="text-[0.8125rem] font-semibold text-navy">Je nieuwe website</p>
-            <p class="mt-0.5 text-xs text-grijs">Net live gezet</p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-groen-zacht px-2.5 py-1 text-xs font-semibold text-groen-donker">
-            <span class="size-1.5 rounded-full bg-groen"></span>
-            Live
-          </span>
-        </div>
-      </div>
-
-      <!-- Goed vindbaar -->
-      <div class:list={[kaart, 'p-3.5 xl:top-[21rem] xl:right-0 xl:-rotate-2']} style="--vertraging: -5.5s">
-        <p class="flex items-center gap-2 rounded-full border border-lijn px-3 py-1.5 text-xs text-tekst-zacht">
-          <Icoon naam="zoek" class="size-3.5 text-grijs" dikte={2.2} />
-          kapper zwolle-zuid
-        </p>
-        <p class="mt-2.5 text-[0.6875rem] text-grijs">jouwkapsalon.nl</p>
-        <p class="text-sm font-semibold text-blauw">Jouw Kapsalon · Zwolle-Zuid</p>
-        <p class="mt-1 flex items-center gap-1.5 text-xs text-tekst-zacht">
-          <span class="size-1.5 rounded-full bg-groen"></span>
-          Nu geopend · tot 18:00
-        </p>
-      </div>
-    </div>
   </div>
+
+  <!-- Inline, zodat de straat kan bewegen. Het midden (busje en de drie gebouwen) blijft altijd in beeld;
+       vanaf 2400px breed groeit de hoogte mee, zodat de weerhaan van de Peperbus niet wegvalt. -->
+  <Straat
+    class="straat block h-[max(clamp(12rem,24vw,23.75rem),15.84vw)] w-full"
+    preserveAspectRatio="xMidYMax slice"
+    role="img"
+    aria-label="Getekende Zwolse straat met de Peperbus, de Sassenpoort en Museum de Fundatie, waar het gele Zwolsite-busje komt aanrijden"
+  />
+  <script is:inline>
+    // Het busje wacht buiten beeld en rijdt de straat in zodra die (bijna) helemaal in beeld is,
+    // zodat je het ook echt ziet aankomen.
+    // Buiten beeld staan de animaties stil. Zonder JavaScript staat het busje gewoon geparkeerd.
+    (() => {
+      const straat = document.querySelector('.straat');
+      if (!straat || !('IntersectionObserver' in window)) return;
+      straat.classList.add('wacht');
+      // Het busje begint net links buiten beeld. Hoe breder het scherm, hoe meer straat je ziet en
+      // hoe langer de rit; zo rijdt het overal in hetzelfde rustige tempo (in viewBox-eenheden).
+      const rijden = () => {
+        const m = straat.getScreenCTM();
+        const busje = straat.querySelector('.s-busje');
+        const band = straat.querySelector('.s-wiel circle');
+        if (m && busje && band) {
+          const links = (straat.getBoundingClientRect().left - m.e) / m.a;
+          const k = busje.getBBox();
+          const rit = Math.min(0, links - 40 - (k.x + k.width));
+          straat.style.setProperty('--rit', `${rit}px`);
+          straat.style.setProperty('--draai', `${((rit / band.r.baseVal.value) * 180) / Math.PI}deg`);
+          straat.style.setProperty('--duur', `${Math.min(5, 1.6 - rit / 300)}s`);
+        }
+        straat.classList.add('rijdt');
+      };
+      new IntersectionObserver(
+        ([e]) => {
+          straat.classList.toggle('buiten-beeld', !e.isIntersecting);
+          if (e.intersectionRatio >= 0.8 && !straat.classList.contains('rijdt')) rijden();
+        },
+        { threshold: [0, 0.8] },
+      ).observe(straat);
+    })();
+  </script>
 </section>
+
+<style is:global>
+  /* De getekende straat leeft: wolken drijven, vogels vliegen, bomen wiegen, uithangborden schommelen,
+     weerhanen draaien en het busje rijdt de straat in. De onderdelen hebben een class in straat.svg
+     (zie bronnen/illustraties/teken.py). Wie 'minder beweging' heeft ingesteld, ziet een stilstaande straat. */
+  @media (prefers-reduced-motion: no-preference) {
+    .straat :is(.s-wolk, .s-vogels, .s-vogel, .s-kruin, .s-bord, .s-vaan, .s-busje, .s-wiel) {
+      transform-box: fill-box;
+    }
+    .straat.buiten-beeld * {
+      animation-play-state: paused !important;
+    }
+
+    .straat .s-wolk {
+      animation: straat-wolk var(--d, 16s) ease-in-out var(--v, 0s) infinite alternate;
+    }
+    .straat .s-vogels {
+      animation: straat-vogels 20s ease-in-out infinite;
+    }
+    .straat .s-vogel {
+      transform-origin: 50% 60%;
+      animation: straat-fladder 0.55s ease-in-out infinite alternate;
+    }
+    .straat .s-vogel:nth-child(2) {
+      animation-delay: -0.2s;
+    }
+    .straat .s-vogel:nth-child(3) {
+      animation-delay: -0.4s;
+    }
+    .straat .s-kruin {
+      transform-origin: 50% 100%;
+      animation: straat-wieg 4.5s ease-in-out var(--v, 0s) infinite alternate;
+    }
+    .straat .s-bord {
+      transform-origin: 50% 0;
+      animation: straat-schommel 3.4s ease-in-out var(--v, 0s) infinite alternate;
+    }
+    .straat .s-vaan {
+      transform-origin: 0 50%;
+      animation: straat-vaan 14s ease-in-out var(--v, 0s) infinite;
+    }
+
+    .straat.wacht:not(.rijdt) .s-busje {
+      transform: translateX(-1400px);
+    }
+    .straat .s-wiel {
+      transform-origin: 50% 50%;
+    }
+    .straat.rijdt .s-busje {
+      animation: straat-busje var(--duur, 4s) cubic-bezier(0.3, 0.5, 0.4, 1) 0.2s both;
+    }
+    .straat.rijdt .s-wiel {
+      animation: straat-wiel var(--duur, 4s) cubic-bezier(0.3, 0.5, 0.4, 1) 0.2s both;
+    }
+  }
+
+  @keyframes straat-wolk {
+    from {
+      transform: translateX(-28px);
+    }
+    to {
+      transform: translateX(28px);
+    }
+  }
+  @keyframes straat-vogels {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(42px, -13px);
+    }
+    50% {
+      transform: translate(90px, 0);
+    }
+    75% {
+      transform: translate(42px, 12px);
+    }
+  }
+  @keyframes straat-fladder {
+    to {
+      transform: scaleY(0.4);
+    }
+  }
+  @keyframes straat-wieg {
+    from {
+      transform: rotate(-2.4deg);
+    }
+    to {
+      transform: rotate(2.4deg);
+    }
+  }
+  @keyframes straat-schommel {
+    from {
+      transform: rotate(-7deg);
+    }
+    to {
+      transform: rotate(7deg);
+    }
+  }
+  /* Een weerhaan draait af en toe met de wind mee */
+  @keyframes straat-vaan {
+    0%,
+    42% {
+      transform: scaleX(1);
+    }
+    50%,
+    92% {
+      transform: scaleX(-1);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  /* Het busje rijdt meteen weg, in een rustig tempo, en remt zacht af op zijn plek. De wielen
+     draaien precies zo ver mee als het busje rijdt. Het script hierboven zet --rit, --draai en --duur. */
+  @keyframes straat-busje {
+    from {
+      transform: translateX(var(--rit, -1400px));
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes straat-wiel {
+    from {
+      transform: rotate(var(--draai, -3250deg));
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>

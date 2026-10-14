@@ -1,8 +1,8 @@
 # zwolsite.nl
 
-De website van Zwolsite: één homepage met werkwijze, voorbeeldontwerpen, beloftes, prijzen, over mij, een kaart van Zwolle, een formulier om een gratis ontwerp aan te vragen en veelgestelde vragen. Daarnaast een afspraakpagina voor wie de brief krijgt.
+De website van Zwolsite: één homepage met getekende stripillustraties, werkwijze, eerder werk, beloftes, prijzen, over mij, een kaart van Zwolle, een formulier om een gratis ontwerp aan te vragen en veelgestelde vragen. Daarnaast een afspraakpagina voor wie de brief krijgt.
 
-Gebouwd met Astro 7 en Tailwind 4, als statische site op Netlify. Lettertype: Fixel (SIL Open Font License), hetzelfde als het logo en de brief.
+Gebouwd met Astro 7 en Tailwind 4, als statische site op Netlify. Lettertypes: Fixel (hetzelfde als het logo en de brief) en Shantell Sans voor de stripletters, allebei SIL Open Font License.
 
 ## Pagina's
 
@@ -26,9 +26,9 @@ pnpm check               # typecontrole
 ## Iets aanpassen
 
 - **Gegevens, prijzen en pakketten**: `src/data/site.ts`. Alles wat op meerdere plekken staat (telefoon, adres, KVK, prijzen) komt hiervandaan.
-- **Teksten per sectie**: `src/components/home/`, één bestand per sectie, in de volgorde van de pagina: `Hero` (met de mini-schermpjes), `Branches` (de gele band), `Werkwijze`, `Voorbeelden`, `Beloftes`, `Prijzen`, `OverMij`, `Zwolle` (kaart en foto's), `OntwerpAanvragen`, `Vragen`.
+- **Teksten per sectie**: `src/components/home/`, één bestand per sectie, in de volgorde van de pagina: `Hero` (met de getekende straat), `Werkwijze`, `Voorbeelden`, `Beloftes`, `Prijzen`, `OverMij`, `Zwolle` (de kaart), `OntwerpAanvragen`, `Vragen`.
 - **Kleuren en lettergroottes**: bovenaan `src/styles/global.css`: navy, blauw en geel op warm papierwit. Alleen deze huisstijlkleuren bestaan; Tailwinds standaardkleuren staan uit.
-- **Kaart, voorbeeldsites en foto's**: hoe die gemaakt zijn en waar de foto's vandaan komen, staat in `bronnen/README.md`.
+- **Stripillustraties, kaart en screenshots van eerder werk**: hoe die gemaakt zijn (en hoe je ze aanpast of vervangt), staat in `bronnen/README.md`. Stripletters (Shantell Sans) gebruik je met de klassen `vertelkader`, `ballon` en `klankwoord`.
 - **Btw-identificatienummer**: staat als `btwId` in `src/data/site.ts` en verschijnt in de footer (verplicht zodra je btw rekent).
 
 ## Afspraakpagina persoonlijk maken

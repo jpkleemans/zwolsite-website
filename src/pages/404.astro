@@ -1,12 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icoon from '../components/Icoon.astro';
+import busje from '../assets/illustraties/busje.svg?url';
 import { site } from '../data/site';
 ---
 
-<Layout title="Pagina niet gevonden" noindex>
+<Layout title="Pagina niet gevonden" noindex busje={false}>
   <section class="py-24 sm:py-32">
     <div class="container-site flex max-w-2xl flex-col items-center text-center">
+      <div class="relative mb-10">
+        <img src={busje} alt="Het gele Zwolsite-busje" width="372" height="180" class="w-60 sm:w-72" />
+        <span class="ballon absolute -top-6 -right-10 -rotate-3 text-[0.8125rem] sm:-right-24">
+          Oeps, verkeerd afgeslagen!
+          <svg viewBox="0 0 20 14" class="absolute -bottom-[12px] left-6 h-3.5 w-5" aria-hidden="true">
+            <path d="M6 0 L4 13 L18 0" fill="#fff" stroke="var(--color-inkt)" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
       <p class="label">Foutmelding 404</p>
       <h1 class="mt-4 text-kop-2 font-semibold">Deze pagina bestaat niet (meer)</h1>
       <p class="mt-4 text-[1.0625rem] leading-relaxed text-tekst-zacht">

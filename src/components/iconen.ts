@@ -5,6 +5,7 @@
 export const iconen = {
   pijl: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   'pijl-links': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  'pijl-schuin': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
   vink: '<path d="M20 6 9 17l-5-5"/>',
   pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   telefoon:

@@ -1,6 +1,29 @@
 # Bronnen
 
-Hoe de kaart en de voorbeeldsites op de homepage zijn gemaakt. Niets hiervan wordt meegebouwd; het is alleen nodig als je ze wilt aanpassen.
+Hoe de illustraties, de kaart en de screenshots van eerder werk op de homepage zijn gemaakt. Niets hiervan wordt meegebouwd; het is alleen nodig als je ze wilt aanpassen.
+
+## Stripillustraties (`src/assets/illustraties/`)
+
+De straat in de hero, de vier werkwijze-plaatjes en het gele Zwolsite-busje komen uit één script. Het tekent met bouwstenen (trapgevels, klokgevels, halsgevels, ramen, luifels, bomen, wolken, figuurtjes, het busje en de drie Zwolse herkenningspunten: de Peperbus, de Sassenpoort en Museum de Fundatie met het Bolwerk), zodat inktlijn en kleuren overal hetzelfde zijn. Kleuren staan bovenaan in `K`, `PB`, `SP` en `FU`.
+
+```bash
+python3 -I illustraties/teken.py ../src/assets/illustraties ../src/assets/logo/logo.svg
+```
+
+De straat staat inline in de hero en beweegt. Wat beweegt, heeft in de SVG een class; de animaties staan in `src/components/home/Hero.astro`:
+
+| Class | Wat |
+| --- | --- |
+| `s-wolk` | wolken drijven heen en weer (`--d` = duur, `--v` = vertraging) |
+| `s-vogels`, `s-vogel` | het groepje vogels vliegt een rondje en klapwiekt |
+| `s-kruin` | boomkruinen wiegen |
+| `s-bord` | uithangborden schommelen |
+| `s-vaan` | de weerhaan en de windvaantjes draaien af en toe |
+| `s-busje`, `s-wiel` | het busje rijdt vanaf de linkerrand rustig naar zijn plek zodra de straat in beeld is |
+
+Wie 'minder beweging' heeft ingesteld, ziet een stilstaande straat met het busje geparkeerd.
+
+Wil je later echte tekeningen van een striptekenaar? Vervang dan de SVG-bestanden door hun werk, in dezelfde verhoudingen: straat 2400 × 380 (het midden, x 814 tot 1586, blijft altijd in beeld), werkwijze-plaatjes 400 × 280 en busje 372 × 180. Geef in de straat dezelfde classes aan wat moet bewegen.
 
 ## Kaart van Zwolle (`src/assets/kaart/zwolle.svg`)
 
@@ -18,24 +41,8 @@ Gemaakt uit OpenStreetMap-data (© OpenStreetMap-bijdragers, ODbL). Die vermeldi
 
 Het script print ook de posities (in procenten) van de wijken, voor de labels in `src/components/home/Zwolle.astro`.
 
-## Voorbeeldsites (`src/assets/voorbeelden/`)
+## Eerder werk (`src/assets/werk/`)
 
-De drie verzonnen bedrijven (Bakkerij Kruimel, Studio Föhn en Fysio Soepel) zijn gewone HTML-pagina's in `voorbeelden/`. Zet de foto's in `voorbeelden/fotos/` en maak screenshots op 1280 × 800 (desktop) en 390 × 844 (mobiel), allebei op 2x.
+Screenshots van de live websites in de sectie "Een greep uit mijn werk" (`src/components/home/Voorbeelden.astro`): Shadoe, Blomkes en Kinderkoor Be Happy. Ververs ze als een site flink verandert. Het is steeds het eerste scherm: op de computer 1440 × 900 op schaal 4/3 (`-desktop.jpg`, 1920 × 1200) en op de telefoon 390 × 844 op 2x (`-mobiel.jpg`, 780 × 1688).
 
-Foto's (Unsplash-licentie, vrij te gebruiken):
-
-| Bestand | Foto | Fotograaf |
-| --- | --- | --- |
-| `bakker-brood.jpg` | images.unsplash.com/photo-1509440159596-0249088772ff | Wesual Click |
-| `kapper-fohn.jpg` | images.unsplash.com/photo-1562322140-8baeececf3df | Adam Winger |
-| `fysio-halters.jpg` | images.unsplash.com/photo-1645005513713-9e2b92a687d3 | Sincerely Media |
-
-## Foto's van Zwolle (`src/assets/images/zwolle/`)
-
-Unsplash-licentie. De namen staan ook onder de foto's op de site.
-
-| Bestand | Foto | Fotograaf |
-| --- | --- | --- |
-| `zwolle-winkelstraat.jpg` | images.unsplash.com/photo-1626803918029-b3cd90451edc | Bart Ros |
-| `zwolle-thorbeckegracht.jpg` | images.unsplash.com/photo-1690266190374-415987c73d10 | Edwin Westerhoff |
-| `zwolle-sassenpoort.jpg` | images.unsplash.com/photo-1709373096413-137908be6ee4 | Marjan Samuel-Bredewold |
+Gemaakt met Playwright, met 'minder beweging' aan zodat animaties stilstaan. Op een systeem zonder emojilettertype wordt de ✨ op blomkes.nl een leeg vakje; haal die dan voor de screenshot weg.

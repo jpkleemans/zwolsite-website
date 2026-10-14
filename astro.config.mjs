@@ -45,6 +45,18 @@ export default defineConfig({
         ],
       },
     },
+    // Shantell Sans (SIL Open Font License): stripletters voor tekstballonnen en vertelkaders.
+    {
+      provider: fontProviders.local(),
+      name: 'Shantell Sans',
+      cssVariable: '--font-shantell',
+      weights: [700],
+      styles: ['normal'],
+      fallbacks: ['ui-rounded', 'sans-serif'],
+      options: {
+        variants: [{ src: ['./src/assets/fonts/ShantellSans-Bold.woff2'], weight: 700, style: 'normal' }],
+      },
+    },
   ],
 
   vite: {

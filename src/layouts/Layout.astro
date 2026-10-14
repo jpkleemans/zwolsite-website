@@ -13,9 +13,11 @@ interface Props {
   noindex?: boolean;
   /** Het navy blok "Zullen we het even doornemen?" boven de footer. */
   gesprekBlok?: boolean;
+  /** Het gele busje op de rand van de footer. */
+  busje?: boolean;
 }
 
-const { title, description = site.beschrijving, noindex = false, gesprekBlok = true } = Astro.props;
+const { title, description = site.beschrijving, noindex = false, gesprekBlok = true, busje = true } = Astro.props;
 
 const volledigeTitel = title ? `${title} · ${site.naam}` : `${site.naam} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -51,6 +53,7 @@ const ogAfbeelding = new URL('/og.png', Astro.site);
 
     <Font cssVariable="--font-fixel-text" preload={[{ weight: 400 }, { weight: 600 }]} />
     <Font cssVariable="--font-fixel-display" preload={[{ weight: 600 }]} />
+    <Font cssVariable="--font-shantell" />
 
     <slot name="head" />
   </head>
@@ -65,6 +68,6 @@ const ogAfbeelding = new URL('/og.png', Astro.site);
     <main id="inhoud">
       <slot />
     </main>
-    <Footer gesprekBlok={gesprekBlok} />
+    <Footer gesprekBlok={gesprekBlok} busje={busje} />
   </body>
 </html>
