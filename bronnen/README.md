@@ -10,6 +10,8 @@ De straat in de hero, de vier werkwijze-plaatjes en het gele Zwolsite-busje kome
 python3 -I illustraties/teken.py ../src/assets/illustraties ../src/assets/logo/logo.svg
 ```
 
+Het script bewaakt dat de straat netjes blijft. Een pand krijgt alleen zoveel verdiepingen als er helemaal passen tussen de gevelvoet en de begane grond. Daarna controleert het dat ramen, deuren, etalages, luifels, uithangborden, bomen, lantaarns, fietsen en plantenbakken niet onbedoeld over elkaar vallen, en dat gevelonderdelen binnen hun eigen pand blijven. Gaat dat mis, dan stopt het en zegt het wat waar botst (zie `controleer()`).
+
 De straat staat inline in de hero en beweegt. Wat beweegt, heeft in de SVG een class; de animaties staan in `src/components/home/Hero.astro`:
 
 | Class | Wat |

@@ -6,6 +6,7 @@ Alles is opgebouwd uit bouwstenen (gevels, ramen, luifels, bomen, wolken, de Pep
 de Sassenpoort, Museum de Fundatie en het Zwolsite-busje), zodat lijndikte en kleuren overal
 gelijk zijn. Onderdelen die in de hero bewegen, krijgen een class (s-wolk, s-vogel, s-kruin,
 s-bord, s-vaan, s-busje, s-wiel); de animaties zelf staan in src/components/home/Hero.astro.
+Na het tekenen van de straat controleert controleer() dat er niets onbedoeld over elkaar valt.
 """
 import math
 import pathlib
@@ -79,6 +80,54 @@ def svg(b, h, inhoud):
 
 
 # ---------------------------------------------------------------------------
+# Controle: alles in de straat meldt zijn plek met vak(). controleer() kijkt daarna of er niets
+# over elkaar valt wat niet over elkaar hoort, zoals twee ramen, een raam en een luifel, een boom
+# voor een winkelpui of een lantaarn voor een deur. Zo blijven de details netjes als je iets
+# verschuift.
+# ---------------------------------------------------------------------------
+
+VAKKEN = []
+
+# Onderdelen van een gevel: die mogen elkaar binnen hetzelfde pand nooit raken (behalve een luifel
+# boven de etalage) en blijven binnen hun eigen pand.
+GEVEL = {'raam', 'deur', 'etalage', 'luifel', 'paal'}
+VERBODEN = {
+    *(('bord', b) for b in ('raam', 'deur', 'etalage', 'luifel', 'paal', 'kruin', 'lantaarn', 'monument')),
+    *(('kruin', b) for b in ('luifel', 'etalage', 'deur', 'paal', 'lantaarn', 'monument')),
+    *(('stam', b) for b in ('deur', 'lantaarn', 'fiets', 'plantenbak', 'paal')),
+    *(('lantaarn', b) for b in ('deur', 'raam', 'paal', 'fiets', 'plantenbak', 'monument', 'lantaarn')),
+    *(('fiets', b) for b in ('deur', 'paal', 'plantenbak', 'fiets', 'monument')),
+    *(('plantenbak', b) for b in ('deur', 'paal', 'plantenbak', 'monument')),
+}
+
+
+def vak(soort, x0, y0, x1, y1, pand=None):
+    VAKKEN.append((soort, x0, y0, x1, y1, pand))
+
+
+def controleer():
+    def raakt(a, b):
+        return min(a[3], b[3]) - max(a[1], b[1]) > 0.5 and min(a[4], b[4]) - max(a[2], b[2]) > 0.5
+
+    def naam(v):
+        return f'{v[0]} (x {g(v[1])}-{g(v[3])}, y {g(v[2])}-{g(v[4])})'
+
+    fouten = []
+    panden = {v[5]: v for v in VAKKEN if v[0] == 'pand'}
+    for i, a in enumerate(VAKKEN):
+        if a[0] in GEVEL and not (panden[a[5]][1] < a[1] and a[3] < panden[a[5]][3]):
+            fouten.append(f'{naam(a)} steekt buiten zijn pand')
+        for b in VAKKEN[i + 1:]:
+            if not raakt(a, b):
+                continue
+            zelfde_gevel = a[0] in GEVEL and b[0] in GEVEL and a[5] == b[5] and {a[0], b[0]} != {'luifel', 'etalage'}
+            if zelfde_gevel or (a[0], b[0]) in VERBODEN or (b[0], a[0]) in VERBODEN:
+                fouten.append(f'{naam(a)} raakt {naam(b)}')
+    if fouten:
+        sys.exit('De straat klopt niet:\n  ' + '\n  '.join(fouten))
+
+
+# ---------------------------------------------------------------------------
 # Bouwstenen
 # ---------------------------------------------------------------------------
 
@@ -98,14 +147,19 @@ def wolk(x, y, s=1.0, duur=None, vertraging=0):
 
 
 def boom(x, grond, s=1.0, kleur=None, vertraging=None):
+    """Opgekroonde straatboom: de kruin begint boven de winkelpuien, zodat luifels en deuren
+    in zicht blijven. De kruin wiegt, dus het vak krijgt wat speling."""
     kleur = kleur or K['groen']
-    stam = pad(f'M{g(x - 7 * s)} {g(grond)}L{g(x - 5 * s)} {g(grond - 70 * s)}L{g(x + 5 * s)} {g(grond - 70 * s)}L{g(x + 7 * s)} {g(grond)}Z', K['stam'], 2.4)
-    tak = streep(x, grond - 80 * s, x - 16 * s, grond - 98 * s, 2.2) + streep(x + 1 * s, grond - 86 * s, x + 18 * s, grond - 104 * s, 2.2)
-    c = [(0, -110, 38), (-30, -96, 30), (30, -98, 32), (-14, -140, 30), (18, -138, 32), (0, -78, 26), (-38, -122, 22), (40, -124, 24)]
+    stam = pad(f'M{g(x - 7 * s)} {g(grond)}L{g(x - 5 * s)} {g(grond - 100 * s)}L{g(x + 5 * s)} {g(grond - 100 * s)}L{g(x + 7 * s)} {g(grond)}Z', K['stam'], 2.4)
+    tak = streep(x, grond - 108 * s, x - 16 * s, grond - 126 * s, 2.2) + streep(x + 1 * s, grond - 114 * s, x + 18 * s, grond - 132 * s, 2.2)
+    c = [(0, -140, 38), (-30, -126, 30), (30, -128, 32), (-14, -170, 30), (18, -168, 32), (0, -114, 24), (-38, -152, 22), (40, -154, 24)]
     kruin = blob([(x + a * s, grond + b * s, r * s) for a, b, r in c], kleur, 2.6)
+    for a, b, r in c:
+        vak('kruin', x + (a - r) * s - 3, grond + (b - r) * s - 3, x + (a + r) * s + 3, grond + (b + r) * s + 3)
+    vak('stam', x - 8 * s, grond - 100 * s, x + 8 * s, grond)
     # Een paar inktkrulletjes in de kruin, zoals in een strip
     krul = ''.join(pad(f'M{g(x + a * s)} {g(grond + b * s)}q{g(5 * s)} {g(-6 * s)} {g(10 * s)} 0', 'none', 1.6, K['groen_d'])
-                   for a, b in [(-20, -112), (8, -128), (16, -96), (-8, -150), (-34, -100)])
+                   for a, b in [(-20, -142), (8, -158), (16, -126), (-8, -180), (-34, -130)])
     if vertraging is not None:
         return stam + tak + f'<g class="s-kruin" style="--v:{vertraging}s">{kruin}{krul}</g>'
     return stam + tak + kruin + krul
@@ -192,50 +246,93 @@ def gevel(x, w, y0, top, soort, grond):
     return f'M{g(x)} {g(grond)}L{g(x)} {g(y0)}L{g(xr)} {g(y0)}L{g(xr)} {g(grond)}Z'
 
 
+BENEDEN = 72     # hoogte van de begane grond
+VERDIEPING = 56  # hoogte van elke verdieping daarboven
+RAAMHOOGTE = 38
+
+
+def raamindeling(w, ramen, luik):
+    """Middens (vanaf de linkerkant van het pand) en breedte van de ramen op een verdieping.
+    Met luiken staan de ramen verder uit elkaar, zodat de luiken van twee ramen elkaar niet raken.
+    Naast de buitenste ramen blijft ruimte voor een uithangbord."""
+    if luik:
+        return [w * 0.27, w * 0.73], w * 0.19
+    if ramen == 3:
+        return [w * 0.2, w * 0.5, w * 0.8], w * 0.17
+    return [w * 0.32, w * 0.68], w * 0.2
+
+
 def pand(x, w, y0, top, soort, kleur, grond, winkel=None, luik=None, bloembak=False, ramen=2, deurkleur=None):
+    """Een Zwols pand: gevel, zolderraam, zoveel verdiepingen als er passen tussen de gevelvoet (y0)
+    en de begane grond, en onderin een voordeur met twee ramen of een winkelpui met etalage en
+    luifel. Een winkel heeft de deur rechts, of links met winkel['deur'] = 'links'."""
     s = pad(gevel(x, w, y0, top, soort, grond), kleur, 2.8)
     xr = x + w
+    beneden = grond - BENEDEN
+    vak('pand', x, top, xr, grond, x)
     if soort == 'plat':
-        s += rh(x - 5, y0 - 9, w + 10, 10, K['steen'], 2.2)
+        s += rh(x, y0 - 9, w, 10, K['steen'], 2.2)
     # Zolderraam in de gevel
     if soort in ('trap', 'klok', 'hals', 'punt') and y0 - top > 40:
-        rw = w * 0.18
-        s += raam(x + w / 2 - rw / 2, y0 - (y0 - top) * 0.55, rw, (y0 - top) * 0.32)
-    # Verdiepingen
-    beneden = grond - 74
-    verdiepingen = max(1, int((beneden - y0 - 10) // 58))
-    for v in range(verdiepingen):
-        vy = y0 + 14 + v * 58
-        rw = w * (0.2 if ramen == 3 else 0.24)
-        posities = [0.2, 0.5, 0.8] if ramen == 3 else [0.3, 0.7]
-        for p in posities:
-            s += raam(x + w * p - rw / 2, vy, rw, 40, luik=luik if ramen == 2 else None, bloembak=bloembak and v == verdiepingen - 1)
+        rw, rh_ = w * 0.18, (y0 - top) * 0.32
+        rx, ry = x + w / 2 - rw / 2, y0 - (y0 - top) * 0.55
+        s += raam(rx, ry, rw, rh_)
+        vak('raam', rx, ry, rx + rw, ry + rh_, x)
+    # Verdiepingen, van onder naar boven, en alleen zoveel als er helemaal passen
+    middens, rw = raamindeling(w, ramen, luik)
+    luikbreedte = rw * 0.42 + 2 if luik else 0
+    v = 0
+    while beneden - 10 - v * VERDIEPING - RAAMHOOGTE >= y0 + 8:
+        ry = beneden - 10 - v * VERDIEPING - RAAMHOOGTE
+        bak = bloembak and v == 0
+        for m in middens:
+            rx = x + m - rw / 2
+            s += raam(rx, ry, rw, RAAMHOOGTE, luik=luik, bloembak=bak)
+            vak('raam', rx - luikbreedte, ry, rx + rw + luikbreedte, ry + RAAMHOOGTE, x)
+            if bak:
+                vak('raam', rx - 3, ry + RAAMHOOGTE, rx + rw + 3, ry + RAAMHOOGTE + 7, x)
+        v += 1
     # Begane grond
-    s += streep(x, beneden, xr, beneden, 2.2)
+    deurhoogte = grond - beneden - 10
     if winkel:
-        ew = w * 0.56
-        s += rh(x + 10, beneden + 18, ew, grond - beneden - 22, K['glas'], 2.2)
-        s += streep(x + 16, beneden + 26, x + 30, beneden + 22, 1.5, K['wit'])
+        links = winkel.get('deur') == 'links'
+        paal = winkel.get('paal')
+        dw = w * 0.22
+        ew = w * (0.5 if paal else 0.54)
+        dx = x + w * 0.08 if links else xr - w * 0.3
+        ex = x + w * 0.38 if links else x + 12
+        s += rh(ex, beneden + 18, ew, grond - beneden - 22, K['glas'], 2.2)
+        s += streep(ex + 6, beneden + 26, ex + 20, beneden + 22, 1.5, K['wit'])
+        vak('etalage', ex, beneden + 18, ex + ew, grond - 4, x)
         if winkel.get('brood'):
             for i in range(3):
-                bx = x + 22 + i * (ew - 24) / 3
+                bx = ex + 12 + i * (ew - 24) / 3
                 s += pad(f'M{g(bx)} {g(grond - 12)}q{g(9)} {g(-14)} {g(18)} 0z', K['brood'], 1.6)
                 s += streep(bx + 6, grond - 15, bx + 9, grond - 18, 1.2, K['brood_d'])
-        if winkel.get('paal'):
-            px = xr - 10
-            s += rh(px - 4, beneden + 12, 8, 34, K['wit'], 1.6, 3)
-            s += ''.join(pad(f'M{g(px - 4)} {g(beneden + 16 + i * 8)}L{g(px + 4)} {g(beneden + 12 + i * 8)}', 'none', 2.2, K['rood']) for i in range(4))
-        s += deur(xr - w * 0.3, beneden + 10, w * 0.22, grond - beneden - 10, deurkleur or K['navy'])
-        s += luifel(x + 6, beneden + 4, ew + 8, 16, winkel['kleur1'], winkel['kleur2'])
+        if paal:
+            # Kapperspaal tussen etalage en deur, onder de luifel
+            px = (ex + ew + dx) / 2
+            s += rh(px - 4, beneden + 30, 8, 34, K['wit'], 1.6, 3)
+            s += ''.join(pad(f'M{g(px - 4)} {g(beneden + 34 + i * 8)}L{g(px + 4)} {g(beneden + 30 + i * 8)}', 'none', 2.2, K['rood']) for i in range(4))
+            vak('paal', px - 4, beneden + 30, px + 4, beneden + 64, x)
+        s += deur(dx, beneden + 10, dw, deurhoogte, deurkleur or K['navy'])
+        vak('deur', dx, beneden + 10, dx + dw, grond, x)
+        s += luifel(ex - 4, beneden + 4, ew + 8, 16, winkel['kleur1'], winkel['kleur2'])
+        vak('luifel', ex - 10, beneden, ex + ew + 10, beneden + 27, x)
     else:
-        s += deur(x + w * 0.39, beneden + 10, w * 0.22, grond - beneden - 10, deurkleur or K['groen_d'])
+        dx, dw = x + w * 0.39, w * 0.22
+        s += deur(dx, beneden + 10, dw, deurhoogte, deurkleur or K['groen_d'])
+        vak('deur', dx, beneden + 10, dx + dw, grond, x)
         rw = w * 0.2
-        s += raam(x + w * 0.12, beneden + 18, rw, 36)
-        s += raam(xr - w * 0.12 - rw, beneden + 18, rw, 36)
+        for rx in (x + w * 0.12, xr - w * 0.12 - rw):
+            s += raam(rx, beneden + 18, rw, 36)
+            vak('raam', rx, beneden + 18, rx + rw, beneden + 54, x)
     return s
 
 
 def lantaarn(x, grond, h=110):
+    vak('lantaarn', x - 12, grond - h - 30, x + 12, grond - h)
+    vak('lantaarn', x - 3.5, grond - h, x + 3.5, grond)
     s = rh(x - 2.5, grond - h, 5, h, K['band'], 1.6)
     s += rh(x - 9, grond - 6, 18, 6, K['band'], 1.6, 2)
     s += pad(f'M{g(x - 10)} {g(grond - h)}L{g(x + 10)} {g(grond - h)}L{g(x + 7)} {g(grond - h - 20)}L{g(x - 7)} {g(grond - h - 20)}Z', K['geel'], 2)
@@ -246,6 +343,7 @@ def lantaarn(x, grond, h=110):
 def fiets(x, grond, kleur=None):
     kleur = kleur or K['blauw']
     r = 15
+    vak('fiets', x - r - 1, grond - r - 40, x + 46 + r + 1, grond)
     s = cirkel(x, grond - r, r, 'none', 2.2) + cirkel(x + 46, grond - r, r, 'none', 2.2)
     s += cirkel(x, grond - r, 2, INKT, 0) + cirkel(x + 46, grond - r, 2, INKT, 0)
     s += pad(f'M{g(x)} {g(grond - r)}L{g(x + 18)} {g(grond - r - 22)}L{g(x + 40)} {g(grond - r - 22)}L{g(x + 46)} {g(grond - r)}M{g(x + 18)} {g(grond - r - 22)}L{g(x + 24)} {g(grond - r)}L{g(x)} {g(grond - r)}M{g(x + 24)} {g(grond - r)}L{g(x + 40)} {g(grond - r - 22)}', 'none', 2.8, kleur)
@@ -298,26 +396,29 @@ def figuur(x, grond, shirt, broek, haar, huid='#f2c39c', s=1.0, lopen=True, lang
 
 
 def uithangbord(x, y, icoon, kleur, links=False, vertraging=0):
-    """Uithangbord aan een smeedijzeren arm. x = gevel; het bord hangt naar rechts (of links) en schommelt."""
+    """Uithangbord aan een smeedijzeren arm. x = gevel; het bord hangt naar rechts (of links) en
+    schommelt, dus het vak krijgt wat speling."""
     r = -1 if links else 1
-    arm = pad(f'M{g(x)} {g(y)}L{g(x + r * 34)} {g(y)}M{g(x)} {g(y + 10)}Q{g(x + r * 10)} {g(y + 2)} {g(x + r * 18)} {g(y)}', 'none', 2.2)
-    o = streep(x + r * 12, y, x + r * 12, y + 6, 1.4) + streep(x + r * 30, y, x + r * 30, y + 6, 1.4)
-    bx = x + r * 21 - 14
-    o += rh(bx, y + 6, 28, 22, kleur, 2.2, 5)
-    cx, cy = bx + 14, y + 17
+    arm = pad(f'M{g(x)} {g(y)}L{g(x + r * 30)} {g(y)}M{g(x)} {g(y + 9)}Q{g(x + r * 9)} {g(y + 2)} {g(x + r * 16)} {g(y)}', 'none', 2.2)
+    bx = x + r * 15 - 12
+    o = streep(bx + 6, y, bx + 6, y + 5, 1.4) + streep(bx + 18, y, bx + 18, y + 5, 1.4)
+    o += rh(bx, y + 5, 24, 20, kleur, 2.2, 4)
+    vak('bord', bx - 4, y + 4, bx + 28, y + 27)
+    cx, cy = bx + 12, y + 15
     if icoon == 'brood':
-        o += pad(f'M{g(cx - 9)} {g(cy + 4)}Q{g(cx)} {g(cy - 9)} {g(cx + 9)} {g(cy + 4)}Z', K['brood'], 1.6)
+        o += pad(f'M{g(cx - 8)} {g(cy + 4)}Q{g(cx)} {g(cy - 8)} {g(cx + 8)} {g(cy + 4)}Z', K['brood'], 1.6)
         o += streep(cx - 2, cy - 1, cx + 1, cy - 4, 1.2, K['brood_d']) + streep(cx + 3, cy, cx + 5, cy - 3, 1.2, K['brood_d'])
     elif icoon == 'schaar':
-        o += cirkel(cx - 4, cy + 5, 3, 'none', 1.6) + cirkel(cx + 4, cy + 5, 3, 'none', 1.6)
-        o += streep(cx - 2, cy + 3, cx + 5, cy - 7, 1.6) + streep(cx + 2, cy + 3, cx - 5, cy - 7, 1.6)
+        o += cirkel(cx - 4, cy + 4, 3, 'none', 1.6) + cirkel(cx + 4, cy + 4, 3, 'none', 1.6)
+        o += streep(cx - 2, cy + 2, cx + 5, cy - 7, 1.6) + streep(cx + 2, cy + 2, cx - 5, cy - 7, 1.6)
     elif icoon == 'kop':
-        o += pad(f'M{g(cx - 7)} {g(cy - 4)}L{g(cx + 5)} {g(cy - 4)}L{g(cx + 4)} {g(cy + 6)}Q{g(cx - 1)} {g(cy + 8)} {g(cx - 6)} {g(cy + 6)}Z', K['wit'], 1.6)
+        o += pad(f'M{g(cx - 7)} {g(cy - 4)}L{g(cx + 5)} {g(cy - 4)}L{g(cx + 4)} {g(cy + 5)}Q{g(cx - 1)} {g(cy + 7)} {g(cx - 6)} {g(cy + 5)}Z', K['wit'], 1.6)
         o += pad(f'M{g(cx + 5)} {g(cy - 2)}q5 0 4 4t-5 3', 'none', 1.5)
     return arm + f'<g class="s-bord" style="--v:{vertraging}s">{o}</g>'
 
 
 def plantenbak(x, grond):
+    vak('plantenbak', x - 14, grond - 46, x + 14, grond)
     o = pad(f'M{g(x - 13)} {g(grond - 22)}L{g(x + 13)} {g(grond - 22)}L{g(x + 10)} {g(grond)}L{g(x - 10)} {g(grond)}Z', K['baksteen_l'], 2.2)
     o += blob([(x, grond - 32, 13), (x - 10, grond - 26, 9), (x + 10, grond - 26, 9)], K['groen'], 2.2)
     o += ''.join(cirkel(x + a, grond - b, 2.6, kleur, 1) for a, b, kleur in [(-6, 36, K['rood']), (5, 38, K['geel']), (9, 28, K['rood']), (-9, 27, K['roze'])])
@@ -659,27 +760,32 @@ def straat():
     o += '<g class="s-vogels">' + vogel(1040, 64) + vogel(1062, 78, 0.8) + vogel(1020, 82, 0.7) + '</g>'
     o += peperbus(880, grond, 0.8)
     panden = [
-        (-20, 140, 210, 140, 'klok', K['mint'], None, None, True),
-        (120, 150, 196, 118, 'trap', K['baksteen_d'], {'kleur1': K['blauw'], 'kleur2': K['wit']}, '#2f6b4f', False),
-        (270, 130, 226, 226, 'plat', K['zand'], None, None, True),
-        (400, 150, 205, 112, 'trap', K['baksteen'], {'brood': True, 'kleur1': K['geel'], 'kleur2': K['wit']}, '#2f6b4f', True),
-        (550, 138, 200, 132, 'klok', K['creme'], {'paal': True, 'kleur1': K['roze'], 'kleur2': K['wit']}, None, False),
-        (688, 132, 222, 222, 'plat', K['blauwgrijs'], None, None, True),
-        (820, 120, 238, 238, 'plat', K['zand'], None, None, False),
-        (940, 132, 232, 232, 'plat', K['roze'], None, None, False),
-        (1072, 132, 214, 150, 'klok', K['creme'], None, None, True),
-        (1540, 164, 190, 112, 'trap', K['baksteen'], {'kleur1': K['navy'], 'kleur2': K['wit']}, '#2f6b4f', True),
-        (1704, 140, 205, 140, 'klok', K['blauwgrijs'], None, None, False),
-        (1844, 150, 214, 214, 'plat', K['creme'], {'kleur1': K['groen_d'], 'kleur2': K['wit']}, None, True),
-        (1994, 160, 196, 120, 'trap', K['baksteen_d'], None, '#2f6b4f', False),
-        (2154, 136, 204, 140, 'hals', K['roze'], None, None, True),
-        (2290, 150, 220, 220, 'plat', K['blauwgrijs'], {'kleur1': K['rood'], 'kleur2': K['wit']}, None, False),
+        # x, breedte, gevelvoet, top, gevel, kleur, winkel, luiken, bloembakken
+        (-20, 140, 192, 124, 'klok', K['mint'], None, None, True),
+        (120, 150, 190, 112, 'trap', K['baksteen_d'], {'kleur1': K['blauw'], 'kleur2': K['wit']}, '#2f6b4f', False),
+        (270, 130, 186, 186, 'plat', K['zand'], None, None, True),
+        (400, 150, 188, 100, 'trap', K['baksteen'], {'brood': True, 'kleur1': K['geel'], 'kleur2': K['wit']}, None, True),
+        (550, 138, 190, 124, 'klok', K['creme'], {'paal': True, 'kleur1': K['roze'], 'kleur2': K['wit']}, None, False),
+        (688, 132, 186, 186, 'plat', K['blauwgrijs'], None, None, True),
+        # Twee lage panden voor de Peperbus, zodat de toren goed uitkomt
+        (820, 120, 236, 236, 'plat', K['zand'], None, None, False),
+        (940, 132, 230, 230, 'plat', K['roze'], None, None, False),
+        (1072, 132, 192, 128, 'klok', K['creme'], None, None, True),
+        (1540, 164, 190, 112, 'trap', K['baksteen'], {'kleur1': K['navy'], 'kleur2': K['wit']}, None, True),
+        (1704, 140, 192, 128, 'klok', K['blauwgrijs'], None, None, False),
+        (1844, 150, 186, 186, 'plat', K['creme'], {'deur': 'links', 'kleur1': K['geel'], 'kleur2': K['wit']}, None, True),
+        (1994, 160, 190, 114, 'trap', K['baksteen_d'], None, '#2f6b4f', False),
+        (2154, 136, 192, 128, 'hals', K['roze'], None, None, True),
+        (2290, 150, 186, 186, 'plat', K['blauwgrijs'], {'kleur1': K['rood'], 'kleur2': K['wit']}, None, False),
     ]
     for i, (x, w, y0, top, soort, kleur, winkel, luik, bak) in enumerate(panden):
-        o += pand(x, w, y0, top, soort, kleur, grond, winkel=winkel, luik=luik, bloembak=bak,
-                  ramen=3 if w > 150 and not luik else 2, deurkleur=deuren[i % len(deuren)])
+        o += pand(x, w, y0, top, soort, kleur, grond, winkel=winkel, luik=luik, bloembak=bak, deurkleur=deuren[i % len(deuren)])
     o += sassenpoort(1270, grond, 0.78)
     o += fundatie(1440, grond, 0.8)
+    # Waar de drie gebouwen staan: daar komen geen bomen, lantaarns of borden voor
+    vak('monument', 852, 10, 908, grond)
+    vak('monument', 1204, 40, 1336, grond)
+    vak('monument', 1340, 60, 1540, grond)
     # Stoep en straat
     o += rh(-4, grond, B + 8, 26, K['stoep'], 2.6)
     o += ''.join(streep(i, grond, i - 8, grond + 26, 1.4, K['stoep_d']) for i in range(40, B, 70))
@@ -687,19 +793,19 @@ def straat():
     o += rh(-4, grond + 34, B + 8, H - grond - 34 + 4, K['straat'], 0)
     # Haagjes voor de Fundatie
     o += blob([(1372, grond + 4, 12), (1390, grond + 2, 10), (1490, grond + 2, 10), (1508, grond + 4, 12)], K['groen_d'], 2.2)
-    # Bomen die zacht wiegen
-    o += boom(300, grond + 14, 0.9, K['groen_d'], vertraging=-1)
-    o += boom(760, grond + 14, 0.95, vertraging=-3)
-    o += boom(1890, grond + 14, 1.05, K['groen_d'], vertraging=-2)
-    o += boom(2240, grond + 14, 0.95, vertraging=-4.5)
+    # Bomen die zacht wiegen; de stammen staan voor een raam of tussen twee panden, niet voor een deur
+    o += boom(298, grond + 14, 0.9, K['groen_d'], vertraging=-1)
+    o += boom(717, grond + 14, 0.95, vertraging=-3)
+    o += boom(1806, grond + 14, 0.92, K['groen_d'], vertraging=-2)
+    o += boom(2154, grond + 14, 0.95, vertraging=-4.5)
     # Lantaarns, fietsen en plantenbakken
-    o += lantaarn(60, grond + 14, 110) + lantaarn(812, grond + 14, 112) + lantaarn(1538, grond + 14, 118) + lantaarn(2282, grond + 14, 115)
-    o += fiets(632, grond + 16) + fiets(1960, grond + 16, K['rood']) + fiets(150, grond + 16, K['groen_d'])
-    o += plantenbak(1572, grond + 12) + plantenbak(1690, grond + 12)
-    # Uithangborden die schommelen
+    o += lantaarn(111, grond + 14, 110) + lantaarn(829, grond + 14, 112) + lantaarn(1553, grond + 14, 118) + lantaarn(2278, grond + 14, 115)
+    o += fiets(150, grond + 16, K['groen_d']) + fiets(570, grond + 16) + fiets(1916, grond + 16, K['rood'])
+    o += plantenbak(1637, grond + 12) + plantenbak(1709, grond + 12)
+    # Uithangborden die schommelen, naast de ramen
     o += uithangbord(550, grond - 118, 'brood', K['geel'], links=True, vertraging=0)
-    o += uithangbord(688, grond - 118, 'schaar', K['wit'], links=True, vertraging=-1.3)
     o += uithangbord(1704, grond - 118, 'kop', K['geel'], links=True, vertraging=-2.1)
+    controleer()
     # Het busje, dat de straat in rijdt
     o += busje(905, H - 8, 0.95, anim=True)
     return svg(B, H, o)
@@ -714,36 +820,39 @@ def bus(rijdend=False):
 def paneel_bureau():
     B, H = 400, 280
     o = rh(0, 0, B, H, K['muur'], 0)
-    # Raam met uitzicht op de Peperbus
-    o += rh(30, 26, 150, 120, K['lucht'], 2.6)
-    o += groep(peperbus(0, 0, 0.3), 'translate(120 146)')
-    o += blob([(60, 128, 16), (78, 120, 18), (96, 130, 14), (44, 132, 12)], K['groen'], 2)
-    o += wolk(62, 52, 0.42)
-    o += rh(30, 26, 150, 120, 'none', 2.6) + streep(105, 26, 105, 146, 3, K['kozijn']) + streep(30, 86, 180, 86, 3, K['kozijn'])
-    o += rh(24, 144, 162, 8, K['kozijn'], 2.2)
-    # Plank met plantje en boeken
-    o += rh(232, 70, 140, 8, K['hout'], 2.2)
-    o += rh(244, 40, 12, 30, K['blauw'], 1.8) + rh(256, 44, 10, 26, K['rood'], 1.8) + rh(266, 38, 12, 32, K['geel'], 1.8)
-    o += pad('M318 70L322 50L346 50L350 70Z', K['baksteen_l'], 2)
-    o += blob([(334, 40, 12), (322, 34, 9), (346, 34, 9), (334, 26, 9)], K['groen'], 2)
+    # Raam rechts met uitzicht over de daken op de Peperbus. Linksboven komt het vertelkader,
+    # dus daar staat niets belangrijks. Alles in het uitzicht wordt bijgesneden tot het glas.
+    rx, ry, rw, rhh = 212, 28, 168, 122
+    o += f'<clipPath id="uitzicht"><rect x="{rx}" y="{ry}" width="{rw}" height="{rhh}"/></clipPath>'
+    zicht = rh(rx, ry, rw, rhh, K['lucht'], 0)
+    zicht += wolk(240, 62, 0.4)
+    zicht += groep(peperbus(0, 0, 0.36), 'translate(340 176)')
+    # Daken in de verte, met de toren erachter
+    for x, w, y0, top, soort, kleur in [(250, 42, 134, 116, 'trap', K['zand']), (292, 32, 140, 118, 'hals', K['roze']),
+                                        (356, 34, 134, 118, 'trap', K['creme'])]:
+        zicht += pad(gevel(x, w, y0, top, soort, 160), kleur, 1.8)
+    o += f'<g clip-path="url(#uitzicht)">{zicht}</g>'
+    o += rh(rx, ry, rw, rhh, 'none', 2.6) + streep(rx + rw / 2, ry, rx + rw / 2, ry + rhh, 3, K['kozijn'])
+    o += rh(rx - 6, ry + rhh - 2, rw + 12, 8, K['kozijn'], 2.2)
+    # Plantje op de vensterbank
+    o += pad('M222 148L225 132L245 132L248 148Z', K['baksteen_l'], 2)
+    o += blob([(235, 122, 11), (225, 116, 8), (245, 116, 8), (235, 108, 8)], K['groen'], 2)
     # Bureau
     o += rh(-4, 200, B + 8, 14, K['hout'], 2.6)
     o += rh(-4, 214, B + 8, 70, K['hout_d'], 2.6)
     # Laptop met het ontwerp
-    o += pad('M124 196L132 96Q133 90 139 90L275 90Q281 90 282 96L290 196Z', '#2b2a33', 2.6)
-    o += rh(138, 98, 138, 90, '#fbf7ee', 1.6)
-    o += rh(146, 106, 50, 6, K['navy'], 0, 3) + rh(146, 116, 36, 6, K['navy'], 0, 3)
-    o += rh(146, 128, 56, 3.5, '#d9d2c3', 0, 2) + rh(146, 135, 48, 3.5, '#d9d2c3', 0, 2)
-    o += rh(146, 146, 30, 9, K['blauw'], 0, 4)
-    o += rh(214, 104, 54, 50, K['geel'], 1.6, 4)
-    o += rh(146, 164, 122, 16, '#f1ebdf', 0, 3)
-    o += pad('M104 196L310 196L302 206L112 206Z', K['chroom'], 2.4)
-    # Koffie
-    o += rh(318, 166, 30, 32, K['geel'], 2.4, 4) + pad('M348 174q12 0 12 10t-12 10', 'none', 2.4)
-    o += ''.join(pad(f'M{g(x)} 158q-6 -8 0 -16t0 -16', 'none', 1.8, '#9a8f7a') for x in (326, 338))
-    # Potlood en schets
-    o += pad('M40 196L40 172Q40 168 44 168L96 168Q100 168 100 172L100 196Z', K['wit'], 2) + pad('M48 178h40M48 186h28', 'none', 1.6, '#c9bfae')
-    o += pad('M58 160L96 140L100 146L62 166Z', K['geel'], 1.8) + pad('M58 160L52 166L62 166Z', '#f3d2a8', 1.6)
+    o += pad('M24 196L32 96Q33 90 39 90L175 90Q181 90 182 96L190 196Z', '#2b2a33', 2.6)
+    o += rh(38, 98, 138, 90, '#fbf7ee', 1.6)
+    o += rh(46, 106, 50, 6, K['navy'], 0, 3) + rh(46, 116, 36, 6, K['navy'], 0, 3)
+    o += rh(46, 128, 56, 3.5, '#d9d2c3', 0, 2) + rh(46, 135, 48, 3.5, '#d9d2c3', 0, 2)
+    o += rh(46, 146, 30, 9, K['blauw'], 0, 4)
+    o += rh(114, 104, 54, 50, K['geel'], 1.6, 4)
+    o += rh(46, 164, 122, 16, '#f1ebdf', 0, 3)
+    o += pad('M4 196L210 196L202 206L12 206Z', K['chroom'], 2.4)
+    # Schets met potlood en een mok koffie
+    o += pad('M226 196L226 174Q226 170 230 170L286 170Q290 170 290 174L290 196Z', K['wit'], 2) + pad('M234 180h40M234 188h26', 'none', 1.6, '#c9bfae')
+    o += pad('M246 192L284 176L287 182L249 198Z', K['geel'], 1.8) + pad('M246 192L240 197L249 198Z', '#f3d2a8', 1.6)
+    o += rh(314, 164, 30, 34, K['geel'], 2.4, 4) + pad('M344 172q12 0 12 10t-12 10', 'none', 2.4)
     return svg(B, H, o)
 
 
@@ -758,26 +867,26 @@ def paneel_zaak():
             o += pad(f'M{g(bx)} {g(py)}q{g(18)} {g(-28)} {g(36)} 0z', K['brood'] if i % 2 else K['brood_d'], 1.8)
             o += streep(bx + 12, py - 8, bx + 16, py - 13, 1.3, '#7a4a1e') + streep(bx + 20, py - 9, bx + 24, py - 14, 1.3, '#7a4a1e')
     # Krijtbord
-    o += rh(300, 136, 70, 50, '#2f3b36', 2.4, 3) + pad('M312 152h30M312 162h40M312 172h22', 'none', 2, '#e8efe9')
+    o += rh(324, 136, 60, 54, '#2f3b36', 2.4, 3) + pad('M334 152h28M334 162h36M334 172h20', 'none', 2, '#e8efe9')
     # Toonbank
     o += rh(-4, 190, B + 8, 12, K['hout'], 2.6)
     o += rh(-4, 202, B + 8, 82, '#f3d9b3', 2.6)
     o += ''.join(streep(x, 202, x, 284, 1.6, '#e2c08f') for x in range(40, B, 60))
     # Tablet op een standaard met het ontwerp
-    o += pad('M142 190L156 176L176 176L190 190Z', K['band'], 2)
-    o += rh(108, 84, 116, 96, '#2b2a33', 2.6, 8)
-    o += rh(115, 91, 102, 82, '#fbf7ee', 1.4, 3)
-    o += rh(121, 97, 40, 5, K['navy'], 0, 2) + rh(121, 105, 28, 5, K['navy'], 0, 2)
-    o += rh(121, 115, 44, 3, '#d9d2c3', 0, 2) + rh(121, 122, 36, 3, '#d9d2c3', 0, 2)
-    o += rh(121, 131, 24, 8, K['blauw'], 0, 4)
-    o += rh(170, 97, 40, 42, K['geel'], 1.4, 3)
-    o += rh(121, 148, 90, 18, '#f1ebdf', 0, 3)
+    o += pad('M144 190L157 176L175 176L188 190Z', K['band'], 2)
+    o += rh(110, 104, 112, 76, '#2b2a33', 2.6, 8)
+    o += rh(117, 111, 98, 62, '#fbf7ee', 1.4, 3)
+    o += rh(123, 117, 38, 5, K['navy'], 0, 2) + rh(123, 125, 26, 5, K['navy'], 0, 2)
+    o += rh(123, 135, 42, 3, '#d9d2c3', 0, 2) + rh(123, 142, 34, 3, '#d9d2c3', 0, 2)
+    o += rh(123, 150, 24, 8, K['blauw'], 0, 4)
+    o += rh(170, 117, 38, 34, K['geel'], 1.4, 3)
+    o += rh(123, 162, 86, 6, '#f1ebdf', 0, 3)
     # Twee koppen koffie
-    o += rh(252, 162, 24, 28, K['wit'], 2.2, 4) + pad('M276 170q10 0 10 8t-10 8', 'none', 2.2)
+    o += rh(240, 162, 24, 28, K['wit'], 2.2, 4) + pad('M264 170q10 0 10 8t-10 8', 'none', 2.2)
     o += rh(48, 162, 24, 28, K['blauw'], 2.2, 4) + pad('M48 170q-10 0 -10 8t10 8', 'none', 2.2)
-    o += ''.join(pad(f'M{g(x)} 154q-5 -7 0 -14t0 -14', 'none', 1.6, '#9a8f7a') for x in (60, 264))
+    o += ''.join(pad(f'M{g(x)} 156q-4 -5 0 -10t0 -10', 'none', 1.6, '#9a8f7a') for x in (60, 252))
     # Belletje
-    o += pad('M312 190q0 -18 14 -18t14 18z', K['geel'], 2) + cirkel(326, 168, 2.5, K['geel'], 1.4)
+    o += pad('M286 190q0 -18 14 -18t14 18z', K['geel'], 2) + cirkel(300, 168, 2.5, K['geel'], 1.4)
     return svg(B, H, o)
 
 
@@ -804,7 +913,7 @@ def paneel_live():
     o += rh(226, 58, 86, 30, '#22a05a', 2.4, 15) + cirkel(243, 73, 5, K['wit'], 0)
     o += pad('M256 65v16h9M270 65v16M276 65l6 16l6 -16M294 65v16h9M294 65h9M294 73h7', 'none', 2.6, K['wit'])
     # Sterretjes
-    for x, y, r in [(70, 60, 12), (338, 120, 10), (62, 190, 9), (330, 214, 13), (150, 40, 7)]:
+    for x, y, r in [(66, 122, 11), (338, 120, 10), (62, 196, 9), (330, 214, 13), (348, 46, 8)]:
         o += pad(f'M{g(x)} {g(y - r)}L{g(x + r * 0.3)} {g(y - r * 0.3)}L{g(x + r)} {g(y)}L{g(x + r * 0.3)} {g(y + r * 0.3)}L{g(x)} {g(y + r)}L{g(x - r * 0.3)} {g(y + r * 0.3)}L{g(x - r)} {g(y)}L{g(x - r * 0.3)} {g(y - r * 0.3)}Z', K['geel'], 2)
     return svg(B, H, o)
 
@@ -831,14 +940,17 @@ def paneel_app():
     tel += rh(20, 148, 52, 4, '#b8ae9b', 0, 2)
     o += groep(tel, 'translate(140 24) rotate(-6 60 110)')
     # Croissantje en koffie op tafel
-    o += f'<ellipse cx="70" cy="214" rx="34" ry="7" fill="{K["wit"]}" stroke="{INKT}" stroke-width="2.2"/>'
-    o += pad('M44 210Q70 180 96 210Q84 202 70 202Q56 202 44 210Z', K['brood'], 2.2)
-    o += pad('M58 204L62 194M70 202L70 190M82 204L78 194', 'none', 1.6, K['brood_d'])
+    o += f'<ellipse cx="72" cy="216" rx="40" ry="8" fill="{K["wit"]}" stroke="{INKT}" stroke-width="2.2"/>'
+    # Croissant: een boog van vijf bolle delen met punten aan de uiteinden
+    o += pad('M38 212Q36 204 46 202Q48 191 59 191Q64 183 72 183Q80 183 85 191Q96 191 98 202Q108 204 106 212'
+             'Q96 207 86 208Q80 202 72 202Q64 202 58 208Q48 207 38 212Z', K['brood'], 2.2)
+    o += pad('M47 203Q52 205 56 208M59 192Q63 199 64 204M85 192Q81 199 80 204M97 203Q92 205 88 208',
+             'none', 1.6, K['brood_d'])
     o += rh(300, 182, 30, 34, K['wit'], 2.4, 4) + pad('M330 190q12 0 12 9t-12 9', 'none', 2.4)
-    o += pad('M306 182q9 6 18 0', 'none', 1.6, K['brood_d'])
+    o += ''.join(pad(f'M{g(x)} 174q-4 -5 0 -10t0 -10', 'none', 1.6, '#9a8f7a') for x in (309, 321))
     # Trilstreepjes van een binnenkomend bericht
-    o += pad('M120 70l-14 -6M118 92l-16 0M124 48l-12 -12', 'none', 2.4)
-    o += pad('M282 64l14 -6M286 86l16 0M280 42l12 -12', 'none', 2.4)
+    o += pad('M120 104l-14 -6M118 126l-16 0M124 82l-12 -12', 'none', 2.4)
+    o += pad('M284 104l14 -6M288 126l16 0M282 82l12 -12', 'none', 2.4)
     return svg(B, H, o)
 
 
