@@ -26,8 +26,8 @@ export const site = {
 
   afspraak: {
     pad: '/afspraak/',
-    calLink: 'zwolsite/30min',
-    calUrl: 'https://cal.com/zwolsite/30min',
+    calLink: 'zwolsite/gesprek',
+    calUrl: 'https://cal.com/zwolsite/gesprek',
   },
 } as const;
 
@@ -68,5 +68,5 @@ export const prijzen = {
     },
   ],
   voorwaarden:
-    'Alle pakketten zijn maandelijks opzegbaar. Onbeperkt betekent: binnen redelijke grenzen (fair use). Prijzen zijn exclusief btw.',
+    'Alle onderhoudspakketten zijn maandelijks opzegbaar. Fair use. Prijzen zijn exclusief btw.',
 } as const;

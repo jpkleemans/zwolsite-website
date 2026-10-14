@@ -1,6 +1,6 @@
 # Bronnen
 
-Hoe de illustraties, de kaart en de screenshots van eerder werk op de homepage zijn gemaakt. Niets hiervan wordt meegebouwd; het is alleen nodig als je ze wilt aanpassen.
+Hoe de illustraties en de kaart op de homepage zijn gemaakt. Niets hiervan wordt meegebouwd; het is alleen nodig als je ze wilt aanpassen.
 
 ## Stripillustraties (`src/assets/illustraties/`)
 
@@ -42,9 +42,3 @@ Gemaakt uit OpenStreetMap-data (© OpenStreetMap-bijdragers, ODbL). Die vermeldi
 2. Zet het om naar SVG: `python3 -I kaart/kaart.py zwolle.json ../src/assets/kaart/zwolle.svg`
 
 Het script print ook de posities (in procenten) van de wijken, voor de labels in `src/components/home/Zwolle.astro`.
-
-## Eerder werk (`src/assets/werk/`)
-
-Screenshots van de live websites in de sectie "Een greep uit mijn werk" (`src/components/home/Voorbeelden.astro`): Shadoe, Blomkes en Kinderkoor Be Happy. Ververs ze als een site flink verandert. Het is steeds het eerste scherm: op de computer 1440 × 900 op schaal 4/3 (`-desktop.jpg`, 1920 × 1200) en op de telefoon 390 × 844 op 2x (`-mobiel.jpg`, 780 × 1688).
-
-Gemaakt met Playwright, met 'minder beweging' aan zodat animaties stilstaan. Op een systeem zonder emojilettertype wordt de ✨ op blomkes.nl een leeg vakje; haal die dan voor de screenshot weg.

@@ -27,28 +27,44 @@ import { prijzen, euro } from '../../data/site';
       </p>
     </div>
 
-    <ul class="mt-4 grid gap-4 md:grid-cols-3">
-      {
-        prijzen.pakketten.map((pakket) => (
-          <li class="in-beeld flex flex-col rounded-[1.25rem] bg-white p-6 shadow-kaart sm:p-7">
-            <h3 class="text-kop-3 font-semibold">{pakket.naam}</h3>
-            <p class="mt-1 text-sm text-grijs">{pakket.voorWie}</p>
-            <p class="mt-5 font-display text-[1.875rem] font-semibold tracking-tight text-navy">
-              {euro(pakket.prijs)}
-              <span class="ml-1 font-sans text-sm font-normal tracking-normal text-grijs">per maand</span>
-            </p>
-            <ul class="mt-6 space-y-2.5 border-t border-lijn pt-6 text-[0.9375rem] leading-snug">
-              {pakket.punten.map((punt) => (
-                <li class="flex gap-2.5">
-                  <Icoon naam="vink" class="mt-px size-[1.125rem] shrink-0 text-blauw" dikte={2.2} />
-                  {punt}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
+    <!-- De website plus één onderhoudspakket: de plus zit vast tussen het navy blok en het kader -->
+    <div class="in-beeld relative z-10 -my-3.5 flex justify-center" aria-hidden="true">
+      <span class="grid size-12 place-items-center rounded-full bg-geel text-navy ring-[6px] ring-papier">
+        <Icoon naam="plus" class="size-[1.375rem]" dikte={2.6} />
+      </span>
+    </div>
+
+    <div class="in-beeld rounded-[1.75rem] bg-tint p-3 sm:p-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1.5 pt-1.5 pb-3.5 sm:px-2.5 sm:pb-4">
+        <h3 class="text-[1.125rem] font-semibold sm:text-[1.1875rem]">Onderhoudspakket naar keuze</h3>
+        <p class="text-sm text-grijs">per maand</p>
+      </div>
+      <ul class="grid gap-2.5 sm:gap-3 md:grid-cols-3">
+        {
+          prijzen.pakketten.map((pakket) => (
+            <li class="flex flex-col rounded-[1.25rem] border border-lijn bg-white p-6 sm:p-7">
+              <h4 class="font-display text-kop-3 font-semibold text-navy">{pakket.naam}</h4>
+              <p class="mt-1 text-sm text-grijs">{pakket.voorWie}</p>
+              <ul class="mt-5 space-y-2.5 text-[0.9375rem] leading-snug">
+                {pakket.punten.map((punt) => (
+                  <li class="flex gap-2.5">
+                    <Icoon naam="vink" class="mt-px size-[1.125rem] shrink-0 text-blauw" dikte={2.2} />
+                    {punt}
+                  </li>
+                ))}
+              </ul>
+              {/* Eerst wat je krijgt, dan wat het kost; de prijzen staan onderaan op één lijn */}
+              <p class="mt-auto pt-6">
+                <span class="block border-t border-lijn pt-5 font-display text-[1.875rem] font-semibold tracking-tight text-navy">
+                  {euro(pakket.prijs)}
+                  <span class="ml-1 font-sans text-sm font-normal tracking-normal text-grijs">per maand</span>
+                </span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <p class="mt-5 max-w-3xl text-sm leading-relaxed text-grijs">{prijzen.voorwaarden}</p>
   </div>

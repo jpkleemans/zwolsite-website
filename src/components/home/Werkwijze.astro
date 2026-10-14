@@ -15,7 +15,7 @@ const stappen = [
   },
   {
     titel: 'We lopen het samen door',
-    tekst: 'In 30 minuten, bij jou op de zaak of online. Ik laat alles werkend zien en neem je wensen mee.',
+    tekst: 'Bij jou op de zaak of online. Ik laat alles werkend zien en we bespreken rustig je wensen.',
     paneel: paneel2,
     alt: 'Getekend: een tablet met het ontwerp op de toonbank van een bakkerij, met twee koppen koffie',
   },
@@ -34,16 +34,16 @@ const stappen = [
 ];
 ---
 
-<section id="werkwijze" aria-labelledby="werkwijze-titel" class="bg-white py-20 sm:py-28">
+<section id="werkwijze" aria-labelledby="werkwijze-titel" class="py-20 sm:py-28">
   <div class="container-site">
     <SectieKop id="werkwijze-titel" label="Werkwijze" titel="Van eerste ontwerp tot live, zonder gedoe">
-      Je hoeft geen briefing te schrijven of offertes te vergelijken. Ik maak eerst een ontwerp, daarna beslis jij.
+      Het kost je weinig moeite. Ik maak eerst een ontwerp, we lopen het samen rustig door en daarna beslis jij.
     </SectieKop>
 
     <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
         stappen.map((stap, i) => (
-          <li class="in-beeld rounded-[1.4rem] bg-papier p-2.5 pb-6">
+          <li class="in-beeld rounded-[1.4rem] bg-white p-2.5 pb-6 shadow-kaart">
             <div class="relative overflow-hidden rounded-xl border-2 border-inkt bg-white">
               <img src={stap.paneel} alt={stap.alt} width="400" height="280" loading="lazy" decoding="async" class="block aspect-[10/7] w-full" />
               {i === 0 && <span class="vertelkader absolute top-2.5 left-2.5 text-[0.6875rem]">Maandag, 9:00…</span>}

@@ -18,15 +18,11 @@ const jaar = new Date().getFullYear();
 <footer class="relative bg-navy text-mist">
   {
     gesprekBlok && toonBusje && (
-      <img
-        src={busje}
-        alt=""
-        width="372"
-        height="180"
-        loading="lazy"
-        decoding="async"
-        class="busje-rijdt pointer-events-none absolute right-[6%] bottom-full -mb-[3px] w-44 sm:w-60"
-      />
+      <div class="footer-baan pointer-events-none absolute inset-x-0 bottom-0 top-[calc(3px_-_11rem*180/372)] sm:top-[calc(3px_-_15rem*180/372)]">
+        <div class="footer-busje absolute top-0 right-[6%] w-44 sm:w-60">
+          <img src={busje} alt="" width="372" height="180" decoding="async" class="block w-full" />
+        </div>
+      </div>
     )
   }
   {
@@ -38,7 +34,7 @@ const jaar = new Date().getFullYear();
               Zullen we het even doornemen?
             </h2>
             <p class="mt-4 text-[1.0625rem] leading-relaxed">
-              Plan een gesprek van 30 minuten. Ik kom graag even langs, of we doen het online. Liever eerst iets
+              Plan een vrijblijvend gesprek. Ik kom graag even langs, of we doen het online. Liever eerst iets
               vragen? Bel, mail of app me gerust.
             </p>
           </div>
@@ -48,7 +44,7 @@ const jaar = new Date().getFullYear();
               <Icoon naam="pijl" class="pijl" />
             </a>
             <a href={whatsappLink()} class="knop knop-op-navy">
-              <Icoon naam="chat" />
+              <Icoon naam="whatsapp" />
               App me
             </a>
           </div>
@@ -66,17 +62,27 @@ const jaar = new Date().getFullYear();
         <p class="mt-4">{site.tagline}.<br />Volledig ontzorgd.</p>
       </div>
 
-      <div>
+      <!-- Op een telefoon krijgt Contact de volle breedte, zodat het mailadres met icoontje op één regel past -->
+      <div class="col-span-2 sm:col-span-1">
         <h2 class="font-sans text-sm font-semibold text-white">Contact</h2>
         <ul class="mt-3 space-y-1.5">
           <li>
-            <a href={`mailto:${site.email}`} class="transition-colors hover:text-white">{site.email}</a>
+            <a href={`mailto:${site.email}`} class="group inline-flex items-center gap-2.5 transition-colors hover:text-white">
+              <Icoon naam="mail" class="size-4 shrink-0 text-blauw-licht transition-colors group-hover:text-white" />
+              {site.email}
+            </a>
           </li>
           <li>
-            <a href={site.telefoon.link} class="transition-colors hover:text-white">{site.telefoon.weergave}</a>
+            <a href={site.telefoon.link} class="group inline-flex items-center gap-2.5 transition-colors hover:text-white">
+              <Icoon naam="telefoon" class="size-4 shrink-0 text-blauw-licht transition-colors group-hover:text-white" />
+              {site.telefoon.weergave}
+            </a>
           </li>
           <li>
-            <a href={whatsappLink()} class="transition-colors hover:text-white">WhatsApp</a>
+            <a href={whatsappLink()} class="group inline-flex items-center gap-2.5 transition-colors hover:text-white">
+              <Icoon naam="whatsapp" class="size-4 shrink-0 text-blauw-licht transition-colors group-hover:text-white" />
+              WhatsApp
+            </a>
           </li>
         </ul>
       </div>
@@ -110,20 +116,39 @@ const jaar = new Date().getFullYear();
 </footer>
 
 <style>
-  /* Het busje rijdt het beeld in terwijl je naar de footer scrolt. */
+  /* Het busje rijdt mee met het scrollen. De rit hangt aan .footer-baan, een onzichtbare strook van de
+     bovenkant van het busje tot de onderkant van de pagina: hij begint zodra het busje onderaan het
+     scherm verschijnt en is klaar als je helemaal onderaan bent. Op een telefoon is de footer veel
+     hoger; daar staat het busje geparkeerd als ongeveer de helft van de footer in beeld is.
+     Op telefoon en tablet rijdt het de hele route, van links buiten beeld. Op een computer staat het al
+     een eind op weg (55% van de schermbreedte, hooguit 800 px), anders gaat de rit daar te snel. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .busje-rijdt {
+      .footer-baan {
+        view-timeline: --busje block;
+      }
+      .footer-busje img {
+        --start: calc(-94vw - 1.5rem);
         animation: inrijden linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 35%;
+        animation-timeline: --busje;
+        animation-range: entry 0% entry 560px;
+      }
+      @media (min-width: 640px) {
+        .footer-busje img {
+          animation-range: entry 0% entry 100%;
+        }
+      }
+      @media (min-width: 1024px) {
+        .footer-busje img {
+          --start: max(-55vw, -800px);
+        }
       }
     }
   }
 
   @keyframes inrijden {
     from {
-      transform: translateX(-55vw);
+      transform: translateX(var(--start));
     }
     to {
       transform: none;

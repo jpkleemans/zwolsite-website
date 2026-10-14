@@ -17,7 +17,7 @@ import { site, whatsappLink } from '../data/site';
 
 <Layout
   title="Plan een gesprek"
-  description="Plan een gesprek van 30 minuten met Jan-Paul van Zwolsite. Bij jou op de zaak of online, en helemaal vrijblijvend."
+  description="Plan een vrijblijvend gesprek met Jan-Paul van Zwolsite, bij jou op de zaak of online."
   gesprekBlok={false}
 >
   <link slot="head" rel="preconnect" href="https://app.cal.com" />
@@ -32,7 +32,7 @@ import { site, whatsappLink } from '../data/site';
           class="inline-flex max-w-full items-center gap-2 rounded-full border border-lijn bg-white py-1.5 pr-3.5 pl-3 text-[0.8125rem] font-medium text-navy"
         >
           <Icoon naam="kalender" class="size-3.5 shrink-0 text-blauw" />
-          <span data-algemeen>Gesprek van 30 minuten</span>
+          <span data-algemeen>Vrijblijvend gesprek</span>
           <span data-persoonlijk hidden class="truncate">Voor <span data-veld="voor"></span></span>
         </p>
 
@@ -43,12 +43,12 @@ import { site, whatsappLink } from '../data/site';
 
         <p class="mt-5 text-[1.0625rem] leading-relaxed text-tekst-zacht">
           <span data-algemeen>
-            In 30 minuten bespreken we wat je nodig hebt en hoe ik je kan helpen. Ik kom graag even langs, of we doen
-            het online: wat jij het fijnst vindt.
+            We bespreken rustig wat je nodig hebt en hoe ik je kan helpen. Ik kom graag even langs, of we doen het
+            online: wat jij het fijnst vindt.
           </span>
           <span data-persoonlijk hidden>
-            <span data-veld="groet">Leuk dat je kijkt!</span> In 30 minuten lopen we het ontwerp samen door. Ik laat de
-            website werkend zien op je telefoon en neem je wensen mee.
+            <span data-veld="groet">Leuk dat je kijkt!</span> We lopen het ontwerp samen rustig door. Ik laat de website
+            werkend zien op je telefoon en neem je wensen mee.
           </span>
         </p>
       </div>
@@ -111,7 +111,7 @@ import { site, whatsappLink } from '../data/site';
             <span class="grid size-8 shrink-0 place-items-center rounded-full bg-geel-zacht text-navy">
               <Icoon naam="klok" class="size-4" />
             </span>
-            30 minuten
+            Ongeveer drie kwartier, uitlopen mag
           </li>
           <li class="flex items-center gap-3">
             <span class="grid size-8 shrink-0 place-items-center rounded-full bg-geel-zacht text-navy">
@@ -142,7 +142,7 @@ import { site, whatsappLink } from '../data/site';
               {site.telefoon.weergave}
             </a>
             <a data-whatsapp href={whatsappLink('Hoi Jan-Paul, ik wil graag een afspraak maken.')} class="knop knop-secundair px-4 py-3 text-sm">
-              <Icoon naam="chat" />
+              <Icoon naam="whatsapp" />
               WhatsApp
             </a>
           </div>
