@@ -94,7 +94,7 @@ import { site, whatsappLink } from '../data/site';
             <p data-mislukt hidden class="max-w-sm">
               De agenda laadt niet. Geen probleem: open hem direct op{' '}
               <a data-agenda-link href={site.afspraak.calUrl} class="link" target="_blank" rel="noopener">cal.com</a>,
-              of bel of app me even.
+              of app of mail me even.
             </p>
           </div>
         </div>
@@ -135,15 +135,15 @@ import { site, whatsappLink } from '../data/site';
               <p class="text-sm text-grijs">{site.functie} · {site.naam}</p>
             </div>
           </div>
-          <p class="mt-6 text-sm text-grijs">Liever bellen of appen?</p>
+          <p class="mt-6 text-sm text-grijs">Liever eerst iets vragen?</p>
           <div class="mt-3 flex flex-wrap gap-2.5">
-            <a href={site.telefoon.link} class="knop knop-secundair px-4 py-3 text-sm">
-              <Icoon naam="telefoon" />
-              {site.telefoon.weergave}
-            </a>
             <a data-whatsapp href={whatsappLink('Hoi Jan-Paul, ik wil graag een afspraak maken.')} class="knop knop-secundair px-4 py-3 text-sm">
               <Icoon naam="whatsapp" />
               WhatsApp
+            </a>
+            <a href={`mailto:${site.email}`} class="knop knop-secundair px-4 py-3 text-sm">
+              <Icoon naam="mail" />
+              Mail
             </a>
           </div>
         </div>

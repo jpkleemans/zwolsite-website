@@ -35,7 +35,7 @@ const jaar = new Date().getFullYear();
             </h2>
             <p class="mt-4 text-[1.0625rem] leading-relaxed">
               Plan een vrijblijvend gesprek. Ik kom graag even langs, of we doen het online. Liever eerst iets
-              vragen? Bel, mail of app me gerust.
+              vragen? Mail of app me gerust.
             </p>
           </div>
           <div class="flex flex-wrap gap-3">
@@ -73,15 +73,15 @@ const jaar = new Date().getFullYear();
             </a>
           </li>
           <li>
-            <a href={site.telefoon.link} class="group inline-flex items-center gap-2.5 transition-colors hover:text-white">
-              <Icoon naam="telefoon" class="size-4 shrink-0 text-blauw-licht transition-colors group-hover:text-white" />
-              {site.telefoon.weergave}
-            </a>
-          </li>
-          <li>
             <a href={whatsappLink()} class="group inline-flex items-center gap-2.5 transition-colors hover:text-white">
               <Icoon naam="whatsapp" class="size-4 shrink-0 text-blauw-licht transition-colors group-hover:text-white" />
               WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href={site.telefoon.link} class="group inline-flex items-center gap-2.5 transition-colors hover:text-white">
+              <Icoon naam="telefoon" class="size-4 shrink-0 text-blauw-licht transition-colors group-hover:text-white" />
+              {site.telefoon.weergave}
             </a>
           </li>
         </ul>

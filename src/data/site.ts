@@ -51,19 +51,19 @@ export const prijzen = {
     {
       naam: 'Basis',
       prijs: 15,
-      voorWie: 'Voor wie zelf weinig wijzigt.',
+      voorWie: 'Je website in goede handen.',
       punten: ['Snelle hosting en je domeinnaam', 'Updates en back-ups'],
     },
     {
       naam: 'Ontzorgd',
       prijs: 39,
-      voorWie: 'Voor wie af en toe iets wil aanpassen.',
+      voorWie: 'Aanpassingen? Regel ik voor je.',
       punten: ['Alles uit Basis', "Onbeperkt kleine wijzigingen, zoals teksten en foto's"],
     },
     {
       naam: 'Compleet',
       prijs: 69,
-      voorWie: 'Voor wie wil blijven uitbreiden.',
+      voorWie: 'Uitbreiden zonder gedoe.',
       punten: ['Alles uit Ontzorgd', "Onbeperkt grote wijzigingen, zoals nieuwe pagina's"],
     },
   ],
