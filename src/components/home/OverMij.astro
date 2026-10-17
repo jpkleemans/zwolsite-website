@@ -1,21 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import portret from '../../assets/images/portret-jan-paul.jpg';
+import portret from '../../assets/images/portret-jan-paul-vrijstaand.webp';
 import Icoon from '../Icoon.astro';
 import { site } from '../../data/site';
 ---
 
 <section id="over-mij" aria-labelledby="over-mij-titel" class="bg-white py-20 sm:py-28">
   <div class="container-site grid items-center gap-10 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-20">
+    <!-- Vrijstaand portret voor een navy vlak; het hoofd steekt erboven uit. -->
     <div class="in-beeld mx-auto w-full max-w-[22rem]">
-      <Image
-        src={portret}
-        alt={`${site.eigenaar}, eigenaar van Zwolsite`}
-        width={704}
-        widths={[352, 528, 704]}
-        sizes="(min-width: 1024px) 352px, (min-width: 768px) 320px, 90vw"
-        class="aspect-[4/5] w-full rounded-[1.5rem] object-cover object-[50%_30%]"
-      />
+      <div class="relative aspect-[352/460] overflow-hidden rounded-b-[1.5rem]">
+        <div class="absolute inset-x-0 top-[30%] bottom-0 rounded-[1.5rem] bg-navy"></div>
+        <Image
+          src={portret}
+          alt={`${site.eigenaar}, eigenaar van Zwolsite`}
+          width={760}
+          widths={[380, 570, 760, 1140]}
+          sizes="(min-width: 1024px) 380px, (min-width: 768px) 346px, 95vw"
+          class="absolute bottom-0 left-[-4%] w-[108%] max-w-none"
+        />
+      </div>
     </div>
 
     <div class="max-w-xl">
@@ -28,7 +32,7 @@ import { site } from '../../data/site';
         </p>
         <p>
           Geen bureau met accountmanagers en lange offertetrajecten: je hebt gewoon met mij te maken, van het eerste
-          ontwerp tot de laatste aanpassing. En omdat ik in {site.wijk} woon, kom ik ook graag even langs.
+          ontwerp tot de laatste aanpassing. En omdat ik in Zwolle woon, kan ik gemakkelijk bij je langskomen.
         </p>
       </div>
       <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-grijs">
@@ -37,16 +41,8 @@ import { site } from '../../data/site';
           15+ jaar ervaring
         </li>
         <li class="flex items-center gap-2">
-          <Icoon naam="huis" class="size-4 text-blauw" />
-          Geboren en getogen Zwollenaar
-        </li>
-        <li class="flex items-center gap-2">
           <Icoon naam="pin" class="size-4 text-blauw" />
           {site.wijk}
-        </li>
-        <li class="flex items-center gap-2">
-          <Icoon naam="kvk" class="size-4 text-blauw" />
-          KVK {site.kvk}
         </li>
       </ul>
     </div>
