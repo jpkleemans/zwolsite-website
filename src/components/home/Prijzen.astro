@@ -66,6 +66,8 @@ import { prijzen, euro } from '../../data/site';
       </ul>
     </div>
 
-    <p class="mt-5 max-w-3xl text-sm leading-relaxed text-grijs">{prijzen.voorwaarden}</p>
+    <p class="mt-5 max-w-3xl text-sm leading-relaxed text-grijs">
+      {prijzen.voorwaarden.map((zin) => <><span class="inline-block">{zin}</span>{' '}</>)}
+    </p>
   </div>
 </section>

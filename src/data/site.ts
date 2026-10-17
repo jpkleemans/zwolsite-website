@@ -67,6 +67,10 @@ export const prijzen = {
       punten: ['Alles uit Ontzorgd', "Onbeperkt grote wijzigingen, zoals nieuwe pagina's"],
     },
   ],
-  voorwaarden:
-    'Alle onderhoudspakketten zijn maandelijks opzegbaar. Fair use. Prijzen zijn exclusief btw.',
+  // Losse stukken, zodat de regel alleen tussen zinnen afbreekt en niet midden in een zin.
+  voorwaarden: [
+    'Alle onderhoudspakketten zijn maandelijks opzegbaar.',
+    'De website blijft van jou, ook als je stopt.',
+    'Fair use. Prijzen zijn exclusief btw.',
+  ],
 } as const;
