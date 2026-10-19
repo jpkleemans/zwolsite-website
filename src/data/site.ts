@@ -8,9 +8,8 @@ export const site = {
   url: 'https://zwolsite.nl',
   tagline: 'Websites voor Zwolse bedrijven',
   beschrijving:
-    'Jan-Paul Kleemans uit Zwolle-Zuid ontwerpt en bouwt websites voor Zwolse ondernemers, en regelt daarna alles: hosting, domeinnaam, updates en aanpassingen. Vaste prijzen, maandelijks opzegbaar.',
+    'Jan-Paul uit Zwolle-Zuid ontwerpt en bouwt websites voor Zwolse ondernemers, en regelt daarna alles: hosting, domeinnaam, updates en aanpassingen. Vaste prijzen, maandelijks opzegbaar.',
 
-  eigenaar: 'Jan-Paul Kleemans',
   voornaam: 'Jan-Paul',
   functie: 'Webdeveloper',
   wijk: 'Zwolle-Zuid',

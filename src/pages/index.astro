@@ -31,7 +31,7 @@ const bedrijf = {
     addressCountry: 'NL',
   },
   areaServed: { '@type': 'City', name: 'Zwolle' },
-  founder: { '@type': 'Person', name: site.eigenaar, jobTitle: site.functie },
+  founder: { '@type': 'Person', name: site.voornaam, jobTitle: site.functie },
   identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: site.kvk },
   ...(site.btwId && { vatID: site.btwId }),
 };
