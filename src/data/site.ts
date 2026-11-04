@@ -43,25 +43,25 @@ export function euro(bedrag: number) {
 export const prijzen = {
   eenmalig: {
     titel: 'Je nieuwe website',
-    prijs: 495,
+    prijs: 1495,
     omschrijving: 'Ontwerp en realisatie, inclusief de aanpassingen uit ons gesprek.',
   },
   pakketten: [
     {
       naam: 'Basis',
-      prijs: 15,
+      prijs: 19,
       voorWie: 'Je website in goede handen.',
       punten: ['Snelle hosting en je domeinnaam', 'Updates en back-ups'],
     },
     {
       naam: 'Ontzorgd',
-      prijs: 39,
+      prijs: 49,
       voorWie: 'Aanpassingen? Regel ik voor je.',
       punten: ['Alles uit Basis', "Onbeperkt kleine wijzigingen, zoals teksten en foto's"],
     },
     {
       naam: 'Compleet',
-      prijs: 69,
+      prijs: 79,
       voorWie: 'Uitbreiden zonder gedoe.',
       punten: ['Alles uit Ontzorgd', "Onbeperkt grote wijzigingen, zoals nieuwe pagina's"],
     },

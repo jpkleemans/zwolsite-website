@@ -2,6 +2,7 @@
 import SectieKop from '../SectieKop.astro';
 import Icoon from '../Icoon.astro';
 import type { IcoonNaam } from '../iconen';
+import { euro, prijzen } from '../../data/site';
 
 // Wat een ondernemer wil weten voordat hij in zee gaat: wat kost het, zit ik eraan vast,
 // kost het mij tijd en kan ik iemand bereiken. Daarna pas: mobiel, snelheid en vindbaarheid.
@@ -14,7 +15,7 @@ const beloftes: { icoon: IcoonNaam; titel: string; tekst: string }[] = [
   {
     icoon: 'euro',
     titel: 'Vaste prijzen',
-    tekst: '€\u00a0495 eenmalig en daarna een vast bedrag per maand. Geen uurtje-factuurtje en geen verrassingen achteraf.',
+    tekst: `${euro(prijzen.eenmalig.prijs)} eenmalig en daarna een vast bedrag per maand. Geen uurtje-factuurtje en geen verrassingen achteraf.`,
   },
   {
     icoon: 'persoon',
