@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zwolsite-website",
+  "account_id": "33c18f0b47b3b473df6ed91a1508c8be",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // www.zwolsite.nl stuurt door via een Redirect Rule in Cloudflare
+  "routes": [{ "pattern": "zwolsite.nl", "custom_domain": true }],
+  "vars": { "FORM_FROM": "formulier@formulier.zwolsite.nl", "FORM_TO": "info@zwolsite.nl" },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "info@zwolsite.nl",
+      "allowed_sender_addresses": ["formulier@formulier.zwolsite.nl"],
+    },
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/bedankt/*"],
+  },
+}
