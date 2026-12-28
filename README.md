@@ -2,7 +2,7 @@
 
 De website van Zwolsite: één homepage met getekende stripillustraties, werkwijze, beloftes, prijzen, over mij, een kaart van Zwolle, een formulier om een gratis ontwerp aan te vragen en veelgestelde vragen. Daarnaast een afspraakpagina voor wie de brief krijgt.
 
-Gebouwd met Astro 7 en Tailwind 4, als statische site op Netlify. Lettertypes: Fixel (hetzelfde als het logo en de brief) en Shantell Sans voor de stripletters, allebei SIL Open Font License.
+Gebouwd met Astro 7 en Tailwind 4, als statische site op Cloudflare Workers. Lettertypes: Fixel (hetzelfde als het logo en de brief) en Shantell Sans voor de stripletters, allebei SIL Open Font License.
 
 ## Pagina's
 
@@ -47,11 +47,8 @@ Gebruik in de QR-code de link mét slash (`/afspraak/?…`), dan is er geen door
 
 Tip: het notitieveld staat in je Cal.com-event nu waarschijnlijk verborgen. Wil je de bedrijfsnaam zeker in je boekingsmail zien, maak dan het notitieveld zichtbaar, of voeg onder *Geavanceerd → Boekingsvragen* een kort tekstveld toe met identifier `voor`.
 
-## Netlify
+## Cloudflare
 
-De instellingen staan in `netlify.toml` (build, Node-versie, headers). Bij een nieuwe site:
+De instellingen staan in `wrangler.jsonc`, de headers in `public/_headers`. `pnpm run deploy` bouwt de site en zet hem live op zwolsite.nl. Dat vraagt een `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers").
 
-1. Koppel de repository in Netlify. Build command en publish directory komen uit `netlify.toml`.
-2. Zet **formulierdetectie** aan: *Site configuration → Forms → Enable form detection*. Bij nieuwe sites staat die standaard uit. Deploy daarna opnieuw.
-3. Stel onder *Forms → Form notifications* in dat aanvragen van het formulier `ontwerp-aanvraag` naar je mail gaan.
-4. Koppel het domein `zwolsite.nl` (met `www` als doorverwijzing) en laat Netlify het https-certificaat regelen.
+Het aanvraagformulier post naar `/bedankt/`. De Worker (`worker/index.mjs`) mailt de inzending naar info@zwolsite.nl, vanaf `formulier@formulier.zwolsite.nl` (Cloudflare Email Sending). `www.zwolsite.nl` stuurt door via een Redirect Rule in Cloudflare. Laat de mailrecords van Zoho (MX, SPF, DKIM, DMARC) in de DNS altijd staan.
