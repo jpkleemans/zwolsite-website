@@ -40,7 +40,7 @@ https://zwolsite.nl/afspraak/?voor=Dierenkliniek%20Ittersum&naam=Arjen
 ```
 
 - `voor`: de bedrijfsnaam. Die staat dan op de pagina ("Voor Dierenkliniek Ittersum") en gaat mee naar Cal.com: als notitie ("Over het ontwerp voor …"), als `metadata[voor]` (zichtbaar in webhooks en de API) en als antwoord op een boekingsvraag met identifier `voor`, als je die aanmaakt.
-- `naam`: de voornaam. De pagina begint dan met "Hoi Arjen" en de naam staat alvast in het boekingsformulier.
+- `naam`: de voornaam. De pagina begint dan met "Hoi Arjen" en de naam staat alvast in het boekingsformulier. Staan er twee namen in ("Pascale en Michel"), dan spreekt de pagina ze aan met "jullie".
 - Zonder parameters is het de algemene versie.
 
 Gebruik in de QR-code de link mét slash (`/afspraak/?…`), dan is er geen doorverwijzing nodig. In de brieftekst kan gewoon `zwolsite.nl/afspraak` staan.
