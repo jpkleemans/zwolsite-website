@@ -47,8 +47,11 @@ import { site, whatsappLink } from '../data/site';
             online: wat jij het fijnst vindt.
           </span>
           <span data-persoonlijk hidden>
-            <span data-veld="groet">Leuk dat je kijkt!</span> Tijdens een kennismaking lopen we de website samen rustig
-            door. Je vertelt wat je ervan vindt en wat je graag anders ziet.
+            <span data-veld="groet">Leuk dat je kijkt!</span> <span
+              data-jullie="Ik kom graag vrijblijvend bij jullie langs om kennis te maken. Dan lopen we samen de website door en hoor ik graag wat jullie ervan vinden."
+              >Ik kom graag vrijblijvend langs om kennis te maken. Dan lopen we samen de website door en hoor ik graag wat je
+              ervan vindt.</span
+            >
           </span>
         </p>
       </div>
@@ -63,15 +66,23 @@ import { site, whatsappLink } from '../data/site';
           };
           var voor = schoon(params.get('voor'), 80);
           var naam = schoon(params.get('naam'), 40);
-          window.zwolsiteAfspraak = { voor: voor, naam: naam };
+          // Twee namen ("Pascale en Michel"): dan spreken we ze aan met jullie, net als in de brief.
+          var jullie = Boolean(voor) && / en /.test(naam);
+          // Ook onderaan de pagina nog eens nodig, voor de tekst die hier nog niet geladen is.
+          var zetJullie = function () {
+            if (!jullie) return;
+            document.querySelectorAll('[data-jullie]').forEach(function (el) { el.textContent = el.dataset.jullie; });
+          };
+          window.zwolsiteAfspraak = { voor: voor, naam: naam, zetJullie: zetJullie };
           if (!voor) return;
+          zetJullie();
 
           document.querySelectorAll('[data-algemeen]').forEach(function (el) { el.hidden = true; });
           document.querySelectorAll('[data-persoonlijk]').forEach(function (el) { el.hidden = false; });
           document.querySelectorAll('[data-veld="voor"]').forEach(function (el) { el.textContent = voor; });
           if (naam) {
             document.querySelectorAll('[data-veld="groet"]').forEach(function (el) {
-              el.textContent = 'Hoi ' + naam + ', leuk dat je kijkt!';
+              el.textContent = 'Hoi ' + naam + (jullie ? ', leuk dat jullie kijken!' : ', leuk dat je kijkt!');
             });
           }
           document.title = 'Gesprek over de website van ' + voor + ' · Zwolsite';
@@ -117,13 +128,13 @@ import { site, whatsappLink } from '../data/site';
             <span class="grid size-8 shrink-0 place-items-center rounded-full bg-geel-zacht text-navy">
               <Icoon naam="winkel" class="size-4" />
             </span>
-            Bij jou op de zaak, of online
+            <span data-jullie="Bij jullie op de zaak, of online">Bij jou op de zaak, of online</span>
           </li>
           <li class="flex items-center gap-3">
             <span class="grid size-8 shrink-0 place-items-center rounded-full bg-geel-zacht text-navy">
               <Icoon naam="schild" class="size-4" />
             </span>
-            Vrijblijvend: je zit nergens aan vast
+            <span data-jullie="Vrijblijvend: jullie zitten nergens aan vast">Vrijblijvend: je zit nergens aan vast</span>
           </li>
         </ul>
 
@@ -153,6 +164,7 @@ import { site, whatsappLink } from '../data/site';
 
   <script is:inline define:vars={{ calLink: site.afspraak.calLink, calUrl: site.afspraak.calUrl, whatsapp: site.whatsapp }}>
     var gegevens = window.zwolsiteAfspraak || { voor: '', naam: '' };
+    if (gegevens.zetJullie) gegevens.zetJullie();
 
     // Wat we alvast invullen in het boekingsformulier van Cal.com.
     var invullen = {};
